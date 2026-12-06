@@ -1,5 +1,6 @@
 import React from 'react';
 import { AppModule } from '../types';
+import { BROCHURES, isBrochureAvailable, getBrochure, BrochureKey } from '../content/brochures';
 
 interface ModuleItem {
   id: string;
@@ -25,6 +26,7 @@ interface ModuleItem {
     label: string;
     url: string;
   };
+  isFlagship?: boolean;
 }
 
 // 9 Core Modules mapped exactly to your updated file list
@@ -37,6 +39,7 @@ export const MODULES: ModuleItem[] = [
     description: 'Forensic Data & Sequence Mapping. Export complex communications into fully transcribed, forensic-level timelines.',
     demoPath: '/demo?app=investigator',
     pdfUrl: '/assets/pdfs/OS³ INVESTIGATOR_CUTSHEET_WEB.pdf',
+    isFlagship: true,
     primaryPdf: {
       label: 'Cutsheet',
       path: '/assets/pdfs/OS³ INVESTIGATOR_CUTSHEET_WEB.pdf',
@@ -54,6 +57,7 @@ export const MODULES: ModuleItem[] = [
     description: 'Automated AI Workforce. Deploy a multilingual AI workforce optimized for operations, research, and legal workflows.',
     demoPath: '/demo?app=superagents',
     pdfUrl: '/assets/pdfs/JB³ OS³ Dash The Operating SystemF1.pdf',
+    isFlagship: true,
     primaryPdf: {
       label: 'Cutsheet',
       path: '/assets/pdfs/JB³ OS³ Dash The Operating SystemF1.pdf',
@@ -71,6 +75,7 @@ export const MODULES: ModuleItem[] = [
     description: 'Secure Containerized Communications. Container-to-container protocol with 256-bit encryption for chat and document sharing.',
     demoPath: '/demo?app=clipboard',
     pdfUrl: '/assets/pdfs/OS³ CLIPBOARDAI.pdf',
+    isFlagship: true,
     primaryPdf: {
       label: 'Cutsheet',
       path: '/assets/pdfs/OS³ CLIPBOARDAI.pdf',
@@ -84,6 +89,7 @@ export const MODULES: ModuleItem[] = [
     description: 'High-Volume Voice Operations. Supports 8 South African languages and 50+ international languages with pay-per-second billing.',
     demoPath: '/demo?app=voicegrid',
     pdfUrl: '/assets/pdfs/OS³ VOICEGRID CUTSHEET.pdf',
+    isFlagship: true,
     primaryPdf: {
       label: 'Cutsheet',
       path: '/assets/pdfs/OS³ VOICEGRID CUTSHEET.pdf',
@@ -114,6 +120,7 @@ export const MODULES: ModuleItem[] = [
     description: 'Accessible Educational Intelligence. Zero-cost AI platform preloaded with South African school curriculum.',
     demoPath: '/demo?app=isikolo',
     pdfUrl: '/assets/pdfs/OS³ ISIKOLOAI CUTSHEET.pdf',
+    isFlagship: true,
     primaryPdf: {
       label: 'Cutsheet',
       path: '/assets/pdfs/OS³ ISIKOLOAI CUTSHEET.pdf',
@@ -152,6 +159,7 @@ export const MODULES: ModuleItem[] = [
     description: 'Institutional AI Operating System. Containerized infrastructure handling enterprise AI workloads with full data sovereignty.',
     demoPath: '/demo?app=core',
     pdfUrl: '/assets/pdfs/CHECK OS³ Core Platform BriefingsF1OPEN.pdf',
+    isFlagship: true,
     primaryPdf: {
       label: 'Cutsheet',
       path: '/assets/pdfs/CHECK OS³ Core Platform BriefingsF1OPEN.pdf',
@@ -168,13 +176,22 @@ export const MODULES: ModuleItem[] = [
     tag: 'Quantitative Motion',
     description: 'Data Motion & Accelerator Platform. Quantitative intelligence modeling for institutional asset oversight.',
     demoPath: '/demo?app=investment',
-    pdfUrl: '/assets/pdfs/JBInvestment Intelligence in MotionV2_F1.pdf',
+    pdfUrl: '/assets/pdfs/JBInvestment Intelligence in MotionV2_F!.pdf',
     primaryPdf: {
       label: 'Brochure',
-      path: '/assets/pdfs/JBInvestment Intelligence in MotionV2_F1.pdf',
+      path: '/assets/pdfs/JBInvestment Intelligence in MotionV2_F!.pdf',
     }
   }
 ];
+
+const FLAGSHIP_MODULES: ModuleItem[] = MODULES.filter((m) => m.isFlagship === true);
+
+const MODULE_TO_BROCHURE: Record<string, BrochureKey | undefined> = {
+  'investigator-ai': 'investigator',
+  'voicegrid-ai': 'voicegrid',
+  'os3-core': 'os3dash',
+  'investment-intel': 'investment',
+};
 
 export const OS3ModuleGrid: React.FC = () => {
   return (
@@ -231,69 +248,43 @@ export const OS3ModuleGrid: React.FC = () => {
                 </a>
                 
                 {/* Document & Media Links */}
-                <div className="flex flex-wrap items-center gap-x-4 gap-y-3 mt-1">
-                  
-                  {module.primaryPdf && (
-                    <a
-                      href={module.primaryPdf.path}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex items-center gap-1.5 text-[11px] font-mono text-slate-500 hover:text-slate-300 transition-colors uppercase tracking-wider"
-                      title={`Download ${module.primaryPdf.label}`}
-                    >
-                      <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-                      </svg>
-                      {module.primaryPdf.label}
-                    </a>
-                  )}
-
-                  {module.secondaryPdf && (
-                    <a
-                      href={module.secondaryPdf.path}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex items-center gap-1.5 text-[11px] font-mono text-slate-500 hover:text-slate-300 transition-colors uppercase tracking-wider"
-                      title={`Download ${module.secondaryPdf.label}`}
-                    >
-                      <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-                      </svg>
-                      {module.secondaryPdf.label}
-                    </a>
-                  )}
-
-                  {module.tertiaryPdf && (
-                    <a
-                      href={module.tertiaryPdf.path}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex items-center gap-1.5 text-[11px] font-mono text-slate-500 hover:text-slate-300 transition-colors uppercase tracking-wider"
-                      title={`Download ${module.tertiaryPdf.label}`}
-                    >
-                      <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
-                      </svg>
-                      {module.tertiaryPdf.label}
-                    </a>
-                  )}
-
-                  {module.videoLink && (
-                    <a
-                      href={module.videoLink.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex items-center gap-1.5 text-[11px] font-mono text-red-400 hover:text-red-300 transition-colors uppercase tracking-wider"
-                      title={module.videoLink.label}
-                    >
-                      <svg className="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24">
-                        <path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z" />
-                      </svg>
-                      {module.videoLink.label}
-                    </a>
-                  )}
-
-                </div>
+                {(() => {
+                  const brochureKey = MODULE_TO_BROCHURE[module.id];
+                  if (!brochureKey || !isBrochureAvailable(brochureKey)) {
+                    return null;
+                  }
+                  const entry = getBrochure(brochureKey);
+                  return (
+                    <div className="flex flex-wrap items-center gap-x-4 gap-y-3 mt-1">
+                      <a
+                        href={entry.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex items-center gap-1.5 text-[11px] font-mono text-slate-500 hover:text-slate-300 transition-colors uppercase tracking-wider"
+                        title={`Download ${module.primaryPdf?.label || 'Brochure'}`}
+                      >
+                        <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                        </svg>
+                        {module.primaryPdf?.label || 'Brochure'}
+                      </a>
+                      {module.videoLink && (
+                        <a
+                          href={module.videoLink.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="flex items-center gap-1.5 text-[11px] font-mono text-red-400 hover:text-red-300 transition-colors uppercase tracking-wider"
+                          title={module.videoLink.label}
+                        >
+                          <svg className="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z" />
+                          </svg>
+                          {module.videoLink.label}
+                        </a>
+                      )}
+                    </div>
+                  );
+                })()}
               </div>
 
             </div>
@@ -324,9 +315,11 @@ export interface ModuleGridProps {
   onSelect?: (id: string) => void;
   onNavigate?: (module: AppModule) => void;
   selectedId?: string;
+  flagshipOnly?: boolean;
 }
 
-export const ModuleGrid: React.FC<ModuleGridProps> = ({ onSelect, onNavigate, selectedId }) => {
+export const ModuleGrid: React.FC<ModuleGridProps> = ({ onSelect, onNavigate, selectedId, flagshipOnly = false }) => {
+  const modules = flagshipOnly ? FLAGSHIP_MODULES : MODULES;
   const handleClick = (m: ModuleItem) => {
     const id = m.demoId || m.id;
     if (onSelect) {
@@ -348,7 +341,7 @@ export const ModuleGrid: React.FC<ModuleGridProps> = ({ onSelect, onNavigate, se
 
   return (
     <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
-      {MODULES.map((m) => {
+      {modules.map((m) => {
         const isSelected = selectedId === m.id || selectedId === m.demoId;
         return (
           <div
@@ -364,17 +357,28 @@ export const ModuleGrid: React.FC<ModuleGridProps> = ({ onSelect, onNavigate, se
               <p className="text-sm leading-relaxed text-slate-400">{m.description}</p>
             </div>
             <div className="mt-6 flex items-center justify-between gap-3 pt-6 border-t border-slate-800 text-sm text-slate-400">
-              <button
-                type="button"
-                onClick={(event) => {
-                  event.stopPropagation();
-                  if (m.primaryPdf) window.open(m.primaryPdf.path, '_blank', 'noopener,noreferrer');
-                }}
-                className="border border-slate-700 bg-slate-950 px-4 py-2 text-xs font-semibold uppercase tracking-[0.25em] text-slate-100 transition-colors hover:border-slate-600 hover:bg-slate-800"
-              >
-                {m.primaryPdf?.label || 'Details'}
-              </button>
-              <span className="text-xs uppercase tracking-[0.2em] text-slate-500">PDF</span>
+              {(() => {
+                const brochureKey = MODULE_TO_BROCHURE[m.id];
+                if (!brochureKey || !isBrochureAvailable(brochureKey)) {
+                  return null;
+                }
+                const entry = getBrochure(brochureKey);
+                return (
+                  <>
+                    <button
+                      type="button"
+                      onClick={(event) => {
+                        event.stopPropagation();
+                        window.open(entry.url, '_blank', 'noopener,noreferrer');
+                      }}
+                      className="border border-slate-700 bg-slate-950 px-4 py-2 text-xs font-semibold uppercase tracking-[0.25em] text-slate-100 transition-colors hover:border-slate-600 hover:bg-slate-800"
+                    >
+                      {m.primaryPdf?.label || 'Details'}
+                    </button>
+                    <span className="text-xs uppercase tracking-[0.2em] text-slate-500">PDF</span>
+                  </>
+                );
+              })()}
             </div>
           </div>
         );

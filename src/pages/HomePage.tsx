@@ -1,7 +1,6 @@
 
 import React, { useState, useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
-import { Zap, ArrowUpRight } from 'lucide-react';
 import { AppModule } from '../types';
 import { CtaBlock } from '../components/ui/CtaBlock';
 import { Divider } from '../components/ui/Divider';
@@ -9,7 +8,6 @@ import { SectionVisual } from '../components/sections/SectionVisual';
 import { FadeIn } from '../components/ui/FadeIn';
 import { ApplicationGrid } from '../components/ApplicationGrid';
 import { BrochureButton } from '../components/BrochureButton';
-import { EcosystemImpact } from '../components/EcosystemImpact';
 
 interface HomePageProps {
     onNavigate: (m: AppModule) => void;
@@ -60,49 +58,41 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
             <section className="os3-hero relative min-h-[80vh] lg:min-h-[76vh] flex flex-col items-center justify-center text-center px-10 overflow-hidden pt-8 lg:pt-0">
                 <div className="hero-bg absolute inset-0 z-0 pointer-events-none">
                     {/* Background Visual Layer */}
-                    {!shouldAnimate ? (
-                        <img
-                            src="/media/hero/new_hero2_static.webp"
-                            className="absolute inset-0 w-full h-full object-cover object-[position:50%_60%] opacity-15 grayscale blur-[2px] scale-[0.82] origin-center"
-                            alt="System Backdrop"
-                        />
-                    ) : (
-                        <video
-                            ref={heroVideoRef}
-                            autoPlay
-                            muted
-                            loop
-                            playsInline
-                            preload="metadata"
-                            poster="/media/hero/new_hero2_static.webp"
-                            className="absolute inset-0 w-full h-full object-cover object-[position:50%_60%] opacity-15 blur-[2px] scale-[0.82] origin-center"
-                        >
-                            <source src="/media/hero/hero_2_new.webm" type="video/webm" />
-                            <source src="/media/hero/her_2_new.mp4" type="video/mp4" />
-                        </video>
-                    )}
+                    <video
+                        ref={heroVideoRef}
+                        autoPlay
+                        muted
+                        loop
+                        playsInline
+                        preload="metadata"
+                        poster="/media/hero/new_hero2_static.webp"
+                        className="absolute inset-0 w-full h-full object-cover object-center opacity-[0.25] blur-[1px] scale-[1.0] origin-center"
+                    >
+                        <source src="/media/hero/hero_2_new.webm" type="video/webm" />
+                        <source src="/media/hero/her_2_new.mp4" type="video/mp4" />
+                    </video>
 
                     {/* Warm Accent Layer */}
                     <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(248,182,70,0.04)_0%,transparent_60%)] z-[2] pointer-events-none mix-blend-screen" />
 
                     {/* Dark Overlay Layer */}
-                    <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(25,25,25,0.2)_0%,_rgba(5,5,5,1)_80%)] z-[5] pointer-events-none" />
+                    <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(25,25,25,0.3)_0%,_rgba(5,5,5,1)_85%)] z-[5] pointer-events-none" />
                 </div>
 
-                <div className="absolute inset-0 z-[7] pointer-events-none" aria-hidden="true">
+                <div className="absolute inset-0 z-[6] pointer-events-none" aria-hidden="true">
                     <img
                         src="/media/hero/new_hero2_static.webp"
                         alt=""
                         loading="eager"
                         decoding="async"
-                        className="absolute left-[56%] md:left-[58%] top-[68%] md:top-[66%] -translate-x-1/2 -translate-y-1/2 w-[78vw] sm:w-[68vw] md:w-[58vw] lg:w-[52vw] max-w-[760px] object-contain opacity-10 lg:opacity-15 blur-[3px] [filter:brightness(0.85)_contrast(1.05)] select-none"
+                        className="absolute left-1/2 top-[56%] -translate-x-1/2 w-[95vw] sm:w-[90vw] md:w-[80vw] lg:w-[70vw] max-w-[1200px] object-contain opacity-[0.18] blur-[1px] [filter:brightness(0.85)_contrast(1.05)] select-none"
                     />
                 </div>
 
                 <div className="hero-fg hero-content relative z-10 pointer-events-auto">
                     <FadeIn className="space-y-12">
                         <div className="inline-flex items-center gap-3 px-4 py-2 bg-slate-900/50 border border-slate-800 text-xs font-bold text-slate-300 uppercase tracking-[0.3em] mb-4">
-                            <Zap className="w-4 h-4 text-amber-300" /> OS³ Stable v2.0
+                            JB³AI / BUSINESS INTELLIGENCE + SYSTEMS
                         </div>
                         <motion.h1
                             initial={{ opacity: 0, scale: 0.9 }}
@@ -110,13 +100,17 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                             transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
                             className="hero-title text-jb3-light text-4xl md:text-5xl font-bold tracking-tighter uppercase leading-[0.9] max-w-4xl mx-auto drop-shadow-2xl"
                         >
-                            JB³Ai: The OS³ Enterprise Intelligence Architecture
+                            Technology alone doesn't transform a business.<br />
+                            The right system does.
                         </motion.h1>
                         <p className="hero-subtitle text-jb3-coolgray text-base md:text-lg max-w-2xl mx-auto font-light leading-relaxed drop-shadow-lg mt-4">
-                            A containerized, managed AI operating system deploying specialized modules for forensic analysis, automated workflows, secure communications, and high-impact social initiatives.
+                            JB³Ai combines strategic advisory, business analysis and OS³, our managed AI operating environment, to help organisations understand what they need, build the right systems and operate them intelligently.
                         </p>
                         <p className="text-gray-300 text-sm md:text-base max-w-2xl mx-auto leading-7 mt-6">
-                            Welcome to the next evolution of corporate intelligence. Powered by our proprietary OS³ architecture, JB³Ai delivers a robust, secure ecosystem designed to handle demanding enterprise workloads without compromising on data sovereignty or speed. Our upgraded suite of six core applications is engineered to optimize every facet of your organization. Beyond operational excellence, our architecture powers accessible, AI-driven education across South Africa through integrated CSR initiatives.
+                            We start with the business, not the software. We identify the bottlenecks, risks, repetitive work and opportunities, then design the right combination of AI, automation, intelligence tools and human oversight around the organisation.
+                        </p>
+                        <p className="text-gray-300 text-sm md:text-base max-w-2xl mx-auto leading-7 mt-4">
+                            From a single specialised application to a connected operating environment, JB³Ai brings advisory, technology and execution into one practical system.
                         </p>
                         <div className="flex flex-wrap justify-center gap-6 items-center pt-12">
                             <motion.button
@@ -130,7 +124,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                                 }}
                                 className="btn-primary px-8 py-3 text-[10px] font-bold uppercase tracking-widest transition-colors"
                             >
-                                Explore OS³ Suite
+                                Explore OS³
                             </motion.button>
                             <motion.button
                                 whileHover={{ scale: 1.05 }}
@@ -138,7 +132,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                                 onClick={() => onNavigate(AppModule.DEMO_PORTAL)}
                                 className="border border-slate-700 text-slate-100 px-8 py-3 text-[10px] font-bold uppercase tracking-widest hover:bg-slate-800 transition-all"
                             >
-                                Access Live Demo
+                                Book a Consultation
                             </motion.button>
                         </div>
                     </FadeIn>
@@ -308,9 +302,8 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                         </FadeIn>
                     </div>
 
-                    <ApplicationGrid />
+                    <ApplicationGrid flagshipOnly={true} />
 
-                            <EcosystemImpact />
                 </div>
             </section>
 
@@ -492,9 +485,9 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                         </FadeIn>
 
                         <FadeIn>
-                            <p className="text-xs md:text-sm text-gray-400 uppercase tracking-[0.15em] leading-relaxed italic">
-                                Every engagement is designed to align technology with accountability.
-                            </p>
+                                <p className="text-xs md:text-sm text-gray-400 uppercase tracking-[0.15em] leading-relaxed italic">
+                                    Every engagement aligns technology with accountability.
+                                </p>
                         </FadeIn>
                     </div>
 

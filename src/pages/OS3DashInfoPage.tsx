@@ -28,9 +28,9 @@ export const OS3DashInfoPage: React.FC<OS3DashInfoPageProps> = ({ onNavigate }) 
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-16 md:gap-24">
                         <FadeIn className="space-y-8">
                             <p className="text-base md:text-lg text-white font-light leading-relaxed uppercase tracking-tight whitespace-pre-line">
-                                OS³ Dash is the unified control layer of the JB³Ai platform. It brings intelligence systems, operational tools, and governance into a single managed environment designed for organisations operating at scale, complexity, and risk.
+                                OS³ Dash is the unified control layer of the JB³Ai platform. It brings intelligence systems, operational tools, and governance into a single managed environment for organisations operating at scale and risk.
                                 {"\n\n"}
-                                Rather than deploying disconnected AI tools, OS³ Dash provides a structured operating framework where every capability runs within defined boundaries. Access is controlled, activity is auditable, and outputs remain explainable. This allows organisations to move faster without losing oversight, accountability, or trust.
+                                Rather than deploying disconnected AI tools, OS³ Dash provides a structured operating framework where every capability runs within defined boundaries. Access is controlled, activity is auditable, and outputs remain explainable. Organisations move faster without losing oversight, accountability, or trust.
                             </p>
                         </FadeIn>
                         <FadeIn className="space-y-8 flex flex-col justify-end">
@@ -64,7 +64,7 @@ export const OS3DashInfoPage: React.FC<OS3DashInfoPageProps> = ({ onNavigate }) 
                             <div className="space-y-4">
                                 <h4 className="text-white font-bold uppercase tracking-widest text-xs">Core Architecture</h4>
                                 <p className="text-[11px] leading-relaxed uppercase tracking-widest text-gray-500">
-                                    OS³ Dash operates through a private unified kernel that enforces system-wide rules across all applications. Intelligence modules do not operate independently. They inherit governance, security, and access policies at the system level, ensuring consistency and control across every workflow.
+                                    OS³ Dash operates through a private unified kernel that enforces system-wide rules across all applications. Intelligence modules do not operate independently. They inherit governance, security, and access policies at the system level, for consistency and control across every workflow.
                                 </p>
                             </div>
                         </FadeIn>

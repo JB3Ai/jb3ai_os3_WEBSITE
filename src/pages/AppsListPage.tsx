@@ -17,11 +17,11 @@ export const AppsListPage: React.FC<AppsListPageProps> = ({ onNavigate }) => {
             <div className="max-w-7xl mx-auto space-y-24 relative z-10">
                 <header className="space-y-6 text-center">
                     <FadeIn>
-                        <h1 className="text-3xl md:text-5xl font-bold text-white tracking-tighter uppercase">Applications</h1>
+                        <h1 className="text-3xl md:text-5xl font-bold text-white tracking-tighter uppercase">JB³AI PRODUCTS</h1>
                     </FadeIn>
                     <FadeIn>
                         <p className="text-sm text-slate-400 uppercase tracking-widest max-w-2xl mx-auto leading-relaxed">
-                            A unified 3x3 module grid for enterprise intelligence, designed to align with JB3Ai’s corporate system.
+                            The wider JB³Ai technology portfolio, including specialist applications, intelligence systems, communication platforms and purpose-built AI products.
                         </p>
                     </FadeIn>
                 </header>

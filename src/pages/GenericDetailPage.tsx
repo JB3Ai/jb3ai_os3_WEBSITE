@@ -47,7 +47,7 @@ export const GenericDetailPage: React.FC<GenericDetailPageProps> = ({ module, on
                         <FadeIn className="space-y-8">
                             <h3 className="text-[10px] font-bold text-gray-400 uppercase tracking-[0.3em]">Operational Framework</h3>
                             <p className="text-xs text-gray-400 leading-relaxed uppercase tracking-widest">
-                                This module is fully integrated into the OS³ Dash unified kernel, ensuring seamless intelligence synchronization and secure data governance across all institutional silos. Deployment is verified via private neural enclave protocol.
+                                This module is fully integrated into the OS³ Dash unified kernel, for intelligence synchronization and secure data governance across all institutional silos. Deployment is verified via private neural enclave protocol.
                             </p>
                             <ul className="space-y-4 text-[9px] font-mono text-gray-600 uppercase tracking-widest">
                                 <li className="flex items-center gap-2"><div className="w-1 h-1 bg-gray-800" /> End-to-end Encryption</li>

@@ -4,109 +4,75 @@ import { InteractiveBackground } from '../components/InteractiveBackground';
 import { SectionHeader } from '../components/ui/SectionHeader';
 import { AppModule } from '../types';
 import { ArrowLeft, Download, Eye } from 'lucide-react';
+import { BROCHURES, isBrochureAvailable, getBrochure, BrochureKey } from '../content/brochures';
 
-interface Brochure {
-    id: string;
+interface BrochureMeta {
+    id: BrochureKey;
     title: string;
     category: string;
     description: string;
-    pdfUrl: string;
     fileSize: string;
     isFeatured?: boolean;
     imageUrl?: string;
 }
 
-// Brochures metadata matched to public/brochures/pdfs/ directory
-const BROCHURES: Brochure[] = [
+// Brochures metadata matched to public/assets/pdfs/ directory
+const BROCHURE_META: BrochureMeta[] = [
     {
-        id: 'os3-dash',
+        id: 'os3dash',
         title: 'OS³ Dash',
         category: 'Enterprise Operations',
         description: 'The modular AI operating system designed for enterprise-scale integration and real-time operational efficiency.',
-        pdfUrl: '/documents/pdfs/jb3ai-dash-the-operating-system.pdf',
-        fileSize: '23.8 MB',
+        fileSize: 'TBD',
         imageUrl: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=2070&auto=format&fit=crop"
     },
     {
-        id: 'investigator-ai',
+        id: 'investigator',
         title: 'InvestigatorAi',
         category: 'Legal & Compliance',
         description: 'Advanced forensic intelligence platform for deep-dive investigations and automated evidence synthesis.',
-        pdfUrl: '/documents/pdfs/jb3ai-investigatorai-app-dash-v1.pdf',
-        fileSize: '9.3 MB',
+        fileSize: 'TBD',
         imageUrl: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=2070&auto=format&fit=crop"
     },
     {
-        id: 'shield-ai',
+        id: 'shield',
         title: 'ShieldAi',
         category: 'Cybersecurity Teams',
         description: 'Silent, proactive protection layering that neutralizes threats before they reach your core infrastructure.',
-        pdfUrl: '/documents/pdfs/jb3ai-shieldai-silent-protection.pdf',
-        fileSize: '21.5 MB',
+        fileSize: 'TBD',
         imageUrl: "https://images.unsplash.com/photo-1563986768609-322da13575f3?q=80&w=1470&auto=format&fit=crop"
     },
     {
-        id: 'voice-grid',
+        id: 'voicegrid',
         title: 'OS³ Voice Grid',
         category: 'Communications',
-        description: 'Intelligent, ultra-low latency voice architecture seamlessly integrating natural language processing at the edge.',
-        pdfUrl: '/documents/pdfs/jb3ai-os3-voice-grid.pdf',
-        fileSize: '22.3 MB',
+        description: 'Intelligent, ultra-low latency voice architecture integrating natural language processing at the edge.',
+        fileSize: 'TBD',
         imageUrl: "https://images.unsplash.com/photo-1588600878108-578307a3cc9d?q=80&w=2076&auto=format&fit=crop"
     },
     {
-        id: 'mindcare-ai',
+        id: 'mindcare',
         title: 'MindCareAi',
         category: 'Healthcare & Wellness',
         description: 'A sophisticated personal growth framework powered by adaptive neural networks for emotional intelligence.',
-        pdfUrl: '/documents/pdfs/jb3ai-mindcareai-personal-support-and-growth.pdf',
-        fileSize: '22.7 MB',
+        fileSize: 'TBD',
         imageUrl: "https://images.unsplash.com/photo-1620712943543-bcc4688e7485?q=80&w=1965&auto=format&fit=crop"
-    },
-    {
-        id: 'intelligence-managed',
-        title: 'Intelligence Managed',
-        category: 'Managed Services',
-        description: 'Discover how our fully managed intelligence services seamlessly adapt to power your most critical business operations.',
-        pdfUrl: '/documents/pdfs/jb3ai-intelligence-managed.pdf',
-        fileSize: '7.8 MB',
-        imageUrl: "https://images.unsplash.com/photo-1542744173-8e7e53415bb0?q=80&w=2070&auto=format&fit=crop"
     },
     {
         id: 'consulting',
         title: 'Consulting & Accelerator',
         category: 'Innovation Leaders',
         description: 'Accelerating AI transformation through strategic roadmaps and high-impact deployment frameworks.',
-        pdfUrl: '/documents/pdfs/jb3ai-consulting-and-accelerator.pdf',
-        fileSize: '12.3 MB',
+        fileSize: 'TBD',
         imageUrl: "https://images.unsplash.com/photo-1552664730-d307ca884978?q=80&w=2070&auto=format&fit=crop"
     },
     {
-        id: 'executive-deck',
-        title: 'Executive Deck',
-        category: 'Strategic Partners',
-        description: 'A comprehensive high-level overview of the OS³ platform capabilities for executive leadership and strategic planning.',
-        pdfUrl: '/documents/pdfs/jb3ai-executive-deck-os.pdf',
-        fileSize: '7.6 MB',
-        imageUrl: "https://images.unsplash.com/photo-1552664730-d307ca884978?q=80&w=2070&auto=format&fit=crop"
-    },
-    {
-        id: 'investment-deck',
+        id: 'investment',
         title: 'Investment Deck',
         category: 'Qualified Investors',
         description: "A comprehensive overview of JB³Ai's trajectory, valuation, and market-disrupting technology stack.",
-        pdfUrl: '/documents/pdfs/jb3ai-investment-deck-intelligence-in-motion.pdf',
-        fileSize: '27.2 MB',
+        fileSize: 'TBD',
         imageUrl: "https://images.unsplash.com/photo-1542744173-8e7e53415bb0?q=80&w=2070&auto=format&fit=crop"
-    },
-    {
-        id: 'intel-motion',
-        title: 'Intelligence in Motion',
-        category: 'Strategic Partners',
-        description: 'A strategic profile exploring the convergence of kinetic motion and artificial intelligence.',
-        pdfUrl: '/documents/pdfs/jb3ai-intelligence-info-ai.pdf',
-        fileSize: '13.1 MB',
-        imageUrl: "https://images.unsplash.com/photo-1635070041078-e363dbe005cb?q=80&w=2070&auto=format&fit=crop"
     }
 ];
 
@@ -229,66 +195,81 @@ export const BrochuresPage: React.FC<BrochuresPageProps> = ({ onNavigate }) => {
             <section className={`relative z-10 py-10 border-t border-white/5 transition-all duration-1000 delay-300 transform ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
                 <div className="max-w-6xl mx-auto px-6">
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-                        {BROCHURES.map((brochure, idx) => (
-                            <div
-                                key={brochure.id}
-                                className="glass h-full group hover:shadow-2xl hover:shadow-[#66FF66]/10 transition-all duration-700 hover:border-[#66FF66]/40 relative overflow-hidden"
-                                style={{ transitionDelay: `${idx * 100}ms` }}
-                            >
-                                {/* Background Image with Gradient Overlay */}
-                                {brochure.imageUrl && (
-                                    <div className="absolute inset-0 z-0">
-                                        <div className="absolute inset-0 bg-black/45 backdrop-blur-sm group-hover:opacity-40 transition-opacity duration-700 pointer-events-none z-10" />
-                                        <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/50 to-transparent opacity-80 pointer-events-none z-10" />
-                                        <img
-                                            src={brochure.imageUrl}
-                                            alt=""
-                                            className="absolute inset-0 w-full h-full object-cover opacity-55 md:opacity-65 contrast-110 brightness-110 group-hover:scale-105 transition-transform duration-1000 ease-out grayscale group-hover:grayscale-0"
-                                            loading="lazy"
-                                            decoding="async"
-                                        />
-                                    </div>
-                                )}
-
-                                <div className="relative z-10 flex flex-col h-full p-5">
-                                    <div className="flex justify-between items-start mb-4">
-                                        <div className="w-6 h-6 flex items-center justify-center">
+                        {BROCHURE_META.map((meta, idx) => {
+                            const registry = getBrochure(meta.id);
+                            const available = isBrochureAvailable(meta.id);
+                            return (
+                                <div
+                                    key={meta.id}
+                                    className="glass h-full group hover:shadow-2xl hover:shadow-[#66FF66]/10 transition-all duration-700 hover:border-[#66FF66]/40 relative overflow-hidden"
+                                    style={{ transitionDelay: `${idx * 100}ms` }}
+                                >
+                                    {/* Background Image with Gradient Overlay */}
+                                    {meta.imageUrl && (
+                                        <div className="absolute inset-0 z-0">
+                                            <div className="absolute inset-0 bg-black/45 backdrop-blur-sm group-hover:opacity-40 transition-opacity duration-700 pointer-events-none z-10" />
+                                            <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/50 to-transparent opacity-80 pointer-events-none z-10" />
                                             <img
-                                                src="https://upload.wikimedia.org/wikipedia/commons/8/87/PDF_file_icon.svg"
-                                                alt="PDF"
-                                                className="w-full h-full object-contain drop-shadow-md group-hover:scale-110 transition-transform duration-300"
+                                                src={meta.imageUrl}
+                                                alt=""
+                                                className="absolute inset-0 w-full h-full object-cover opacity-55 md:opacity-65 contrast-110 brightness-110 group-hover:scale-105 transition-transform duration-1000 ease-out grayscale group-hover:grayscale-0"
+                                                loading="lazy"
+                                                decoding="async"
                                             />
                                         </div>
-                                        <div className="flex flex-col items-end">
-                                            <span className="text-[9px] font-black uppercase tracking-[0.2em] text-[#66FF66] mb-1">{brochure.fileSize}</span>
-                                            <span className="text-[8px] font-bold uppercase tracking-[0.1em] text-white/20">Ref: {brochure.id.slice(0, 4)}</span>
+                                    )}
+
+                                    <div className="relative z-10 flex flex-col h-full p-5">
+                                        <div className="flex justify-between items-start mb-4">
+                                            <div className="w-6 h-6 flex items-center justify-center">
+                                                <img
+                                                    src="https://upload.wikimedia.org/wikipedia/commons/8/87/PDF_file_icon.svg"
+                                                    alt="PDF"
+                                                    className="w-full h-full object-contain drop-shadow-md group-hover:scale-110 transition-transform duration-300"
+                                                />
+                                            </div>
+                                            <div className="flex flex-col items-end">
+                                                <span className="text-[9px] font-black uppercase tracking-[0.2em] text-[#66FF66] mb-1">{meta.fileSize}</span>
+                                                <span className="text-[8px] font-bold uppercase tracking-[0.1em] text-white/20">Ref: {meta.id.slice(0, 4)}</span>
+                                            </div>
+                                        </div>
+                                        <h3 className="text-lg font-display font-semibold mb-2 tracking-wide text-white group-hover:text-[#66FF66] transition-colors">{meta.title}</h3>
+                                        <div className="w-10 h-px bg-[#66FF66] mb-3 opacity-30 group-hover:opacity-100 transition-opacity"></div>
+                                        <p className="text-white/80 leading-relaxed mb-5 flex-grow text-[11px] font-medium max-w-[95%] group-hover:text-white transition-colors duration-500">
+                                            {meta.description}
+                                        </p>
+                                        <div className="flex gap-2 mt-auto">
+                                            {available ? (
+                                                <>
+                                                    <a
+                                                        href={registry.url}
+                                                        target="_blank"
+                                                        rel="noopener noreferrer"
+                                                        className="flex-1 py-2 flex items-center justify-center gap-1.5 bg-white/5 hover:bg-white/10 text-[8px] font-black uppercase tracking-[0.2em] transition-all duration-300 border border-white/5 text-[#9AA3AD] hover:text-white"
+                                                    >
+                                                        <Eye className="w-3.5 h-3.5" /> Preview
+                                                    </a>
+                                                    <a
+                                                        href={registry.url}
+                                                        download
+                                                        className="flex-1 py-2 flex items-center justify-center gap-1.5 bg-[#66FF66] hover:brightness-110 text-black text-[8px] font-black uppercase tracking-[0.2em] transition-all duration-300 shadow-xl shadow-[#66FF66]/10 hover:shadow-[#66FF66]/30 hover:-translate-y-1"
+                                                    >
+                                                        <Download className="w-3.5 h-3.5" /> Download
+                                                    </a>
+                                                </>
+                                            ) : (
+                                                <button
+                                                    disabled
+                                                    className="flex-1 py-2 flex items-center justify-center gap-1.5 bg-white/5 text-[8px] font-black uppercase tracking-[0.2em] transition-all duration-300 border border-white/5 text-[#9AA3AD] opacity-50 cursor-not-allowed"
+                                                >
+                                                    Document being updated
+                                                </button>
+                                            )}
                                         </div>
                                     </div>
-                                    <h3 className="text-lg font-display font-semibold mb-2 tracking-wide text-white group-hover:text-[#66FF66] transition-colors">{brochure.title}</h3>
-                                    <div className="w-10 h-px bg-[#66FF66] mb-3 opacity-30 group-hover:opacity-100 transition-opacity"></div>
-                                    <p className="text-white/80 leading-relaxed mb-5 flex-grow text-[11px] font-medium max-w-[95%] group-hover:text-white transition-colors duration-500">
-                                        {brochure.description}
-                                    </p>
-                                    <div className="flex gap-2 mt-auto">
-                                        <a
-                                            href={brochure.pdfUrl}
-                                            target="_blank"
-                                            rel="noopener noreferrer"
-                                            className="flex-1 py-2 flex items-center justify-center gap-1.5 bg-white/5 hover:bg-white/10 text-[8px] font-black uppercase tracking-[0.2em] transition-all duration-300 border border-white/5 text-[#9AA3AD] hover:text-white"
-                                        >
-                                            <Eye className="w-3.5 h-3.5" /> Preview
-                                        </a>
-                                        <a
-                                            href={brochure.pdfUrl}
-                                            download
-                                            className="flex-1 py-2 flex items-center justify-center gap-1.5 bg-[#66FF66] hover:brightness-110 text-black text-[8px] font-black uppercase tracking-[0.2em] transition-all duration-300 shadow-xl shadow-[#66FF66]/10 hover:shadow-[#66FF66]/30 hover:-translate-y-1"
-                                        >
-                                            <Download className="w-3.5 h-3.5" /> Download
-                                        </a>
-                                    </div>
                                 </div>
-                            </div>
-                        ))}
+                            );
+                        })}
                     </div>
                 </div>
             </section>

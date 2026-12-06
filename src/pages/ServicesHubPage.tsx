@@ -27,7 +27,7 @@ export const ServicesHubPage: React.FC<ServicesHubPageProps> = ({ onNavigate }) 
                         <h1 className="text-3xl md:text-5xl font-bold text-white tracking-tighter uppercase">Technical Services</h1>
                     </FadeIn>
                     <FadeIn>
-                        <p className="text-sm text-gray-500 uppercase tracking-widest max-w-2xl mx-auto leading-relaxed">Managed services to design, deploy, and govern intelligent operating systems for institutional scale.</p>
+                        <p className="text-sm text-gray-500 uppercase tracking-widest max-w-2xl mx-auto leading-relaxed">Managed services to design, deploy, and govern intelligent operating systems.</p>
                     </FadeIn>
                 </header>
 

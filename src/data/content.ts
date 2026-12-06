@@ -3,18 +3,18 @@ import { AppModule } from '../types';
 
 export const PAGE_METADATA: Record<AppModule, { title: string; description: string; robots?: string; path?: string }> = {
   [AppModule.HOME]: {
-    title: "JB³Ai | Managed AI Operating System for Business",
-    description: "A unified operating environment for intelligence, production, and security. OS³ Dash brings clarity, control, and governed access to modern work.",
+    title: "JB³Ai | Business Intelligence, AI Systems & Advisory",
+    description: "JB³Ai combines business advisory, AI systems, automation and OS³ to help organisations design, build and operate practical intelligent systems around real business requirements.",
     path: ""
   },
   [AppModule.OS3_INFO]: {
-    title: "OS³ Dash | A Managed Operating Environment",
-    description: "OS³ Dash is a unified system for business intelligence, media production, and secure access. Designed for clarity, governance, and scale.",
+    title: "OS³ Dash | Managed AI Operating Environment | JB³Ai",
+    description: "OS³ Dash connects AI, workflows, data, specialist applications and human oversight inside one managed operating environment.",
     path: "os3"
   },
   [AppModule.APPS_LIST]: {
-    title: "Applications | JB³Ai",
-    description: "Explore JB³Ai applications integrated into OS³ Dash, including Investigator AI, Shield AI, and MindCare AI.",
+    title: "JB³Ai Products | AI, Intelligence & Automation Systems",
+    description: "Explore JB³Ai products across intelligence, secure communications, education, automation, creative AI and specialist operational systems.",
     path: "apps"
   },
   [AppModule.SERVICES_HUB]: {
@@ -199,7 +199,7 @@ export const PRODUCT_CONTENT: Record<string, any> = {
       "Intelligence Ledger: Full transcripts, translations, signal tagging, and audit logs",
       "Compliance Gate: POPIA acknowledgment before execution"
     ],
-    whoItIsFor: "Organisations that need to identify buying intent, urgency signals, qualification status, and drop-off risk—then feed that data directly back into OS³ Dash for structured action.",
+    whoItIsFor: "Organisations that need to identify buying intent, urgency signals, qualification status, and drop-off risk, then feed that data directly back into OS³ Dash for structured action.",
     governanceNote: "Built for South Africa with strict POPIA compliance gates. All voice data is governed, auditable, and secure within the OS³ kernel.",
     governanceLabel: "Compliance & Security",
     ctaPrimary: "LAUNCH VOICE GRID DEMO",
@@ -221,11 +221,6 @@ export const getStructuredData = (module: AppModule) => {
     "applicationCategory": "BusinessApplication",
     "operatingSystem": "Web",
     "description": "AI operating system for business. Automates workflows, integrates systems, and delivers real-time intelligence.",
-    "offers": {
-      "@type": "Offer",
-      "price": "0",
-      "priceCurrency": "USD"
-    }
   };
 
   const breadcrumb = (items: { name: string; item: string }[]) => ({
@@ -245,12 +240,7 @@ export const getStructuredData = (module: AppModule) => {
       ...baseData,
       "@type": "WebSite",
       "name": "JB³Ai",
-      "url": "https://jb3ai.com",
-      "potentialAction": {
-        "@type": "SearchAction",
-        "target": "https://jb3ai.com/?search={query}",
-        "query-input": "required name=query"
-      }
+      "url": "https://jb3ai.com"
     });
     schemas.push(os3SoftwareApplication);
   }
@@ -261,7 +251,7 @@ export const getStructuredData = (module: AppModule) => {
   }
 
   if (module === AppModule.APPS_LIST) {
-    schemas.push(breadcrumb([{ name: "Home", item: "" }, { name: "Applications", item: "apps" }]));
+    schemas.push(breadcrumb([{ name: "Home", item: "" }, { name: "Products", item: "apps" }]));
   }
 
   if (module === AppModule.SERVICES_HUB) {
@@ -292,7 +282,7 @@ export const getStructuredData = (module: AppModule) => {
     }
     schemas.push(breadcrumb([
       { name: "Home", item: "" },
-      { name: "Applications", item: "apps" },
+      { name: "Products", item: "apps" },
       { name: meta.title.split(' | ')[0], item: meta.path || "" }
     ]));
   }

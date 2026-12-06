@@ -82,7 +82,7 @@ export const CorporateFooter: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex flex-col md:flex-row items-center justify-between gap-6 text-xs text-slate-500">
         <div className="flex items-center gap-3">
           <span className="font-bold text-white tracking-wider">JB³Ai</span>
-          <span>—</span>
+          <span>|</span>
           <span>OS³ Managed AI Operating System</span>
         </div>
 

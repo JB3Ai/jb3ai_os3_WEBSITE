@@ -53,7 +53,7 @@ export const App: React.FC = () => {
                 Enterprise AI, <span className="text-slate-500">Containerized.</span>
               </h1>
               <p className="max-w-2xl mx-auto text-sm md:text-base text-slate-400 leading-relaxed">
-                Explore the 9 core modules of the OS³ architecture. Built for institutional intelligence, seamless workflow automation, and secure corporate integration.
+                Explore the 9 core modules of the OS³ architecture. Built for institutional intelligence, workflow automation, and secure corporate integration.
               </p>
             </header>
 

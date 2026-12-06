@@ -10,7 +10,9 @@ export function BrochureButton({
     label?: string;
     className?: string;
 }) {
-    if (!k) {
+    const entry = k ? BROCHURES[k] : undefined;
+
+    if (!k || !entry || entry.status !== 'available' || !entry.url) {
         return (
             <button
                 disabled
@@ -26,7 +28,7 @@ export function BrochureButton({
 
     return (
         <a
-            href={BROCHURES[k]}
+            href={entry.url}
             target="_blank"
             rel="noopener noreferrer"
             className={

@@ -91,7 +91,7 @@ export const EcosystemImpact: React.FC = () => {
           </h2>
 
           <p className="text-base leading-relaxed text-slate-400 sm:text-lg">
-            JB³Ai believes in leveraging institutional-grade technology for societal scale. Support the infrastructure that keeps critical tools like <span className="font-semibold text-amber-300">Isikolo AI</span> free for learners across South Africa.
+            JB³Ai applies institutional-grade technology at societal scale. Support the infrastructure that keeps critical tools like <span className="font-semibold text-amber-300">Isikolo AI</span> free for learners across South Africa.
           </p>
 
           <div className="mt-6 inline-flex items-center border border-slate-800 bg-slate-900 p-1 text-xs font-mono">

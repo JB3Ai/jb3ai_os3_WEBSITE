@@ -1,11 +1,45 @@
-export const BROCHURES = {
-    os3dash: "/documents/pdfs/jb3ai-dash-the-operating-system.pdf",
-    mindcare: "/documents/pdfs/jb3ai-mindcareai-personal-support-and-growth.pdf",
-    shield: "/documents/pdfs/jb3ai-shieldai-silent-protection.pdf",
-    investigator: "/documents/pdfs/jb3ai-investigatorai-app-dash-v1.pdf",
-    consulting: "/documents/pdfs/jb3ai-consulting-and-accelerator.pdf",
-    investment: "/documents/pdfs/jb3ai-investment-deck-intelligence-in-motion.pdf",
-    voicegrid: "/documents/pdfs/jb3ai-os3-voice-grid.pdf",
+export type BrochureStatus = 'available' | 'placeholder' | 'missing';
+
+export interface BrochureEntry {
+  url: string;
+  status: BrochureStatus;
+  fileSize?: string;
+}
+
+export const BROCHURES: Record<string, BrochureEntry> = {
+  os3dash: {
+    url: '/assets/pdfs/JB³ OS³ Dash The Operating SystemF1.pdf',
+    status: 'placeholder',
+  },
+  mindcare: {
+    url: '',
+    status: 'missing',
+  },
+  shield: {
+    url: '',
+    status: 'missing',
+  },
+  investigator: {
+    url: '/assets/pdfs/OS³ INVESTIGATOR_CUTSHEET_WEB.pdf',
+    status: 'placeholder',
+  },
+  consulting: {
+    url: '/assets/pdfs/JB3_Consulting & Accelerator_F1.pdf',
+    status: 'placeholder',
+  },
+  investment: {
+    url: '/assets/pdfs/JBInvestment Intelligence in MotionV2_F!.pdf',
+    status: 'placeholder',
+  },
+  voicegrid: {
+    url: '/assets/pdfs/OS³ VER1 Voice Grid_F1.pdf',
+    status: 'placeholder',
+  },
 } as const;
 
 export type BrochureKey = keyof typeof BROCHURES;
+
+export const getBrochure = (key: BrochureKey): BrochureEntry => BROCHURES[key];
+
+export const isBrochureAvailable = (key: BrochureKey): boolean =>
+  BROCHURES[key].status === 'available' && Boolean(BROCHURES[key].url);

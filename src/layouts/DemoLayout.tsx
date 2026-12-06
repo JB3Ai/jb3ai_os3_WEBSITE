@@ -30,7 +30,7 @@ export const DemoLayout: React.FC<DemoLayoutProps> = ({ children, activeModule, 
             <div className="flex items-center gap-4">
               <div className="w-2 h-2 bg-cyan-500 shadow-[0_0_10px_rgba(6,182,212,0.8)]" />
               <span className="text-[9px] font-mono text-gray-500 uppercase tracking-widest">
-                Workspace Instance — {activeModule.replace('_', ' ')}
+                Workspace Instance: {activeModule.replace('_', ' ')}
               </span>
             </div>
             <button onClick={() => navigate(AppModule.HOME)} className="text-[9px] text-gray-600 hover:text-white transition-colors uppercase font-bold tracking-widest">

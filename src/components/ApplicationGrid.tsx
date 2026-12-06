@@ -1,7 +1,11 @@
 import React from 'react';
 import { ModuleGrid } from './ModuleGrid';
 
-export const ApplicationGrid: React.FC = () => {
+export interface ApplicationGridProps {
+  flagshipOnly?: boolean;
+}
+
+export const ApplicationGrid: React.FC<ApplicationGridProps> = ({ flagshipOnly = false }) => {
   return (
     <section id="applications" className="py-20 bg-slate-950 text-slate-100">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -17,7 +21,7 @@ export const ApplicationGrid: React.FC = () => {
           </p>
         </div>
 
-        <ModuleGrid />
+        <ModuleGrid flagshipOnly={flagshipOnly} />
       </div>
     </section>
   );

@@ -29,7 +29,7 @@ export const DemoWorkspacePage: React.FC<DemoWorkspacePageProps> = ({ onNavigate
                     <div className="max-w-2xl mx-auto space-y-10">
                         <FadeIn>
                             <p className="text-sm md:text-base text-white font-bold leading-relaxed uppercase tracking-widest border-y border-white/5 py-10">
-                                “This demo is not a prototype. It is a governed operational environment designed to show how intelligence behaves under real constraints.”
+                                “This demo is not a prototype. It is a governed operational environment to show how intelligence behaves under real constraints.”
                             </p>
                         </FadeIn>
                         <FadeIn>
@@ -94,7 +94,7 @@ export const DemoWorkspacePage: React.FC<DemoWorkspacePageProps> = ({ onNavigate
                     <div className="icon-plate"><Cpu /></div>
                     <div className="space-y-4">
                         <h3 className="text-white text-xs uppercase font-bold tracking-widest">Neural Core</h3>
-                        <p className="text-[10px] text-gray-500 uppercase tracking-widest leading-relaxed">Intelligence Sync — Level 01 Access</p>
+                        <p className="text-[10px] text-gray-500 uppercase tracking-widest leading-relaxed">Intelligence Sync: Level 01 Access</p>
                     </div>
                 </motion.button>
                 <motion.button
@@ -116,7 +116,7 @@ export const DemoWorkspacePage: React.FC<DemoWorkspacePageProps> = ({ onNavigate
                     <div className="icon-plate"><Disc /></div>
                     <div className="space-y-4">
                         <h3 className="text-white text-xs uppercase font-bold tracking-widest">Media Lab</h3>
-                        <p className="text-[9px] text-gray-500 uppercase tracking-widest leading-relaxed">Asset Rendering — Level 01 Access</p>
+                        <p className="text-[9px] text-gray-500 uppercase tracking-widest leading-relaxed">Asset Rendering: Level 01 Access</p>
                     </div>
                 </motion.button>
                 <motion.button
@@ -127,7 +127,7 @@ export const DemoWorkspacePage: React.FC<DemoWorkspacePageProps> = ({ onNavigate
                     <div className="icon-plate"><Box /></div>
                     <div className="space-y-4">
                         <h3 className="text-white text-xs uppercase font-bold tracking-widest">Motion Lab</h3>
-                        <p className="text-[9px] text-gray-500 uppercase tracking-widest leading-relaxed">VEO Loop Synth — Level 01 Access</p>
+                        <p className="text-[9px] text-gray-500 uppercase tracking-widest leading-relaxed">VEO Loop Synth: Level 01 Access</p>
                     </div>
                 </motion.button>
             </div>
@@ -140,10 +140,10 @@ export const DemoWorkspacePage: React.FC<DemoWorkspacePageProps> = ({ onNavigate
                     </h2>
                     <div className="space-y-6">
                         <p className="text-[11px] md:text-xs text-gray-400 uppercase tracking-[0.15em] leading-relaxed font-medium">
-                            The OS³ Demo is intentionally controlled to ensure operational integrity and system security.
+                            The OS³ Demo is intentionally controlled for operational integrity and system security.
                         </p>
                         <p className="text-[9px] text-gray-600 uppercase tracking-[0.3em] font-medium leading-relaxed italic border-l border-gray-900 pl-8">
-                            This ensures the platform is presented responsibly and that operational integrity is maintained.
+                            This ensures the platform is presented responsibly, with operational integrity maintained.
                         </p>
                     </div>
                 </FadeIn>
@@ -173,7 +173,7 @@ export const DemoWorkspacePage: React.FC<DemoWorkspacePageProps> = ({ onNavigate
                     </h2>
                     <div className="space-y-6">
                         <p className="text-[11px] md:text-xs text-gray-400 uppercase tracking-[0.15em] leading-relaxed font-medium">
-                            The OS³ demo is designed for decision-makers evaluating serious operational systems.
+                            The OS³ demo serves decision-makers evaluating serious operational systems.
                         </p>
                         <p className="text-[9px] text-gray-600 uppercase tracking-[0.3em] font-medium leading-relaxed italic border-l border-gray-900 pl-8">
                             For leadership evaluating OS³ as a strategic operating layer, this demonstration provides critical context for governance and scale.
@@ -243,7 +243,7 @@ export const DemoWorkspacePage: React.FC<DemoWorkspacePageProps> = ({ onNavigate
                 </FadeIn>
                 <FadeIn className="space-y-16">
                     <p className="text-[11px] md:text-xs text-gray-500 uppercase tracking-[0.2em] leading-relaxed">
-                        OS³ is designed for environments where data sensitivity, operational risk, and accountability matter. All demonstrations operate within controlled, sandboxed environments and follow strict governance principles. No live client data is exposed. Access, capabilities, and integrations are intentionally scoped and delivered through advisory review. This approach ensures that intelligence, automation, and decision systems are deployed responsibly, securely, and in alignment with organizational and regulatory expectations.
+                        OS³ serves environments where data sensitivity, operational risk, and accountability matter. All demonstrations operate within controlled, sandboxed environments and follow strict governance principles. No live client data is exposed. Access, capabilities, and integrations are intentionally scoped and delivered through advisory review. This approach deploys intelligence, automation, and decision systems responsibly, securely, and in alignment with organizational and regulatory expectations.
                     </p>
 
                     <CtaBlock onNavigate={onNavigate} className="pt-8" />
