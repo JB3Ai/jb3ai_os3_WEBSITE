@@ -15,7 +15,7 @@ const POLICY_CONTENT: Record<string, { title: string; icon: any; content: React.
         icon: Shield,
         content: (
             <div className="space-y-6 text-gray-400">
-                <p>JB³Ai operates on a fundamental principle of verifiable trust. Our systems are designed not just to perform, but to explain their performance, ensuring that every automated action can be traced back to a specific policy, data source, or human authorization.</p>
+                <p>JB³Ai operates on a fundamental principle of verifiable trust. Our systems do not just perform. They explain their performance, so every automated action can be traced back to a specific policy, data source, or human authorization.</p>
                 <p>In high-stakes environments, trust is not assumed; it is engineered. We build architectures that enforce integrity at the code level, preventing unauthorized data access or unmonitored decision-making.</p>
             </div>
         )
@@ -25,8 +25,8 @@ const POLICY_CONTENT: Record<string, { title: string; icon: any; content: React.
         icon: Scale,
         content: (
             <div className="space-y-6 text-gray-400">
-                <p>Governance is the operating system of the modern enterprise. JB³Ai embeds governance directly into the workflow, ensuring that compliance is not an afterthought but a constraint within which all intelligence operates.</p>
-                <p>Our OS³ platform enforces policy-based access controls, automated audit logging, and role-based permissions, creating a seamless environment where innovation meets regulation without friction.</p>
+                <p>Governance is the operating system of the modern enterprise. JB³Ai embeds governance directly into the workflow, so compliance is not an afterthought but a constraint within which all intelligence operates.</p>
+                <p>Our OS³ platform enforces policy-based access controls, automated audit logging, and role-based permissions, creating an environment where innovation meets regulation.</p>
             </div>
         )
     },
@@ -35,7 +35,7 @@ const POLICY_CONTENT: Record<string, { title: string; icon: any; content: React.
         icon: Lock,
         content: (
             <div className="space-y-6 text-gray-400">
-                <p>Security is foundational to every layer of the JB³Ai stack. We employ zero-trust principles, ensuring that identity is verified strictly and continuously. Data is encrypted at rest and in transit, with granular controls over who can access specific intelligence assets.</p>
+                <p>Security is foundational to every layer of the JB³Ai stack. We employ zero-trust principles, so identity is verified strictly and continuously. Data is encrypted at rest and in transit, with granular controls over who can access specific intelligence assets.</p>
                 <p>Our security model extends beyond technology to include operational security (OpSec) practices, protecting not just your data, but your strategic intent and decision-making processes.</p>
             </div>
         )
@@ -45,7 +45,7 @@ const POLICY_CONTENT: Record<string, { title: string; icon: any; content: React.
         icon: FileText,
         content: (
             <div className="space-y-6 text-gray-400">
-                <p>JB³Ai systems are built to align with rigorous international compliance standards. From GDPR and CCPA to industry-specific regulations in finance and healthcare, our platform provided the tools needed to maintain and demonstrate compliance.</p>
+                <p>JB³Ai systems align with rigorous international compliance standards. From GDPR and CCPA to industry-specific regulations in finance and healthcare, our platform provides the tools to maintain and demonstrate compliance.</p>
                 <p>Automated reporting and real-time monitoring capabilities allow compliance teams to move from reactive auditing to proactive risk management.</p>
             </div>
         )

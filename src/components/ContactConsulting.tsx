@@ -24,7 +24,7 @@ export const ContactConsulting: React.FC = () => {
         <div className="lg:col-span-2 space-y-10">
           <div>
             <p className="text-slate-400 text-sm leading-relaxed mb-6">
-              JB³Ai offers bespoke architectural consulting and on-premise deployments of the OS³ ecosystem for enterprise environments. Engage our team for infrastructure integration, private LLM deployment, or CSR sponsorships.
+              JB³Ai provides architectural consulting and on-premise deployments of the OS³ ecosystem. Engage our team for infrastructure integration, private LLM deployment, or CSR sponsorships.
             </p>
             
             <div className="space-y-6">

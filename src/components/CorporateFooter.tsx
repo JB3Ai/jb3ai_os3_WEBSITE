@@ -11,9 +11,9 @@ export const CorporateFooter: React.FC<CorporateFooterProps> = ({ onNavigate }) 
     <footer className="bg-[#080A0E] text-slate-300 border-t border-slate-800/80 font-sans">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex flex-col md:flex-row items-center justify-between gap-6 text-xs text-slate-500">
         <div className="flex items-center gap-3">
-          <span className="font-bold text-white tracking-wider">JB3Ai</span>
-          <span>/</span>
-          <span>OS3 Managed AI Operating System</span>
+          <span className="font-bold text-white tracking-wider">JB³Ai</span>
+          <span>|</span>
+          <span>OS³ Managed AI Operating System</span>
         </div>
 
         <nav className="flex flex-wrap items-center justify-center gap-6 font-mono text-[11px]" aria-label="Footer navigation">

@@ -57,42 +57,34 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
             <section className="os3-hero relative min-h-[80vh] lg:min-h-[76vh] flex flex-col items-center justify-center text-center px-10 overflow-hidden pt-8 lg:pt-0">
                 <div className="hero-bg absolute inset-0 z-0 pointer-events-none">
                     {/* Background Visual Layer */}
-                    {!shouldAnimate ? (
-                        <img
-                            src="/media/hero/new_hero2_static.webp"
-                            className="absolute inset-0 w-full h-full object-cover object-[position:50%_60%] opacity-15 grayscale blur-[2px] scale-[0.82] origin-center"
-                            alt="System Backdrop"
-                        />
-                    ) : (
-                        <video
-                            ref={heroVideoRef}
-                            autoPlay
-                            muted
-                            loop
-                            playsInline
-                            preload="metadata"
-                            poster="/media/hero/new_hero2_static.webp"
-                            className="absolute inset-0 w-full h-full object-cover object-[position:50%_60%] opacity-15 blur-[2px] scale-[0.82] origin-center"
-                        >
-                            <source src="/media/hero/hero_2_new.webm" type="video/webm" />
-                            <source src="/media/hero/her_2_new.mp4" type="video/mp4" />
-                        </video>
-                    )}
+                    <video
+                        ref={heroVideoRef}
+                        autoPlay
+                        muted
+                        loop
+                        playsInline
+                        preload="metadata"
+                        poster="/media/hero/new_hero2_static.webp"
+                        className="absolute inset-0 w-full h-full object-cover object-center opacity-[0.25] blur-[1px] scale-[1.0] origin-center"
+                    >
+                        <source src="/media/hero/hero_2_new.webm" type="video/webm" />
+                        <source src="/media/hero/her_2_new.mp4" type="video/mp4" />
+                    </video>
 
                     {/* Warm Accent Layer */}
                     <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(248,182,70,0.04)_0%,transparent_60%)] z-[2] pointer-events-none mix-blend-screen" />
 
                     {/* Dark Overlay Layer */}
-                    <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(25,25,25,0.2)_0%,_rgba(5,5,5,1)_80%)] z-[5] pointer-events-none" />
+                    <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(25,25,25,0.3)_0%,_rgba(5,5,5,1)_85%)] z-[5] pointer-events-none" />
                 </div>
 
-                <div className="absolute inset-0 z-[7] pointer-events-none" aria-hidden="true">
+                <div className="absolute inset-0 z-[6] pointer-events-none" aria-hidden="true">
                     <img
                         src="/media/hero/new_hero2_static.webp"
                         alt=""
                         loading="eager"
                         decoding="async"
-                        className="absolute left-[56%] md:left-[58%] top-[68%] md:top-[66%] -translate-x-1/2 -translate-y-1/2 w-[78vw] sm:w-[68vw] md:w-[58vw] lg:w-[52vw] max-w-[760px] object-contain opacity-10 lg:opacity-15 blur-[3px] [filter:brightness(0.85)_contrast(1.05)] select-none"
+                        className="absolute left-1/2 top-[56%] -translate-x-1/2 w-[95vw] sm:w-[90vw] md:w-[80vw] lg:w-[70vw] max-w-[1200px] object-contain opacity-[0.18] blur-[1px] [filter:brightness(0.85)_contrast(1.05)] select-none"
                     />
                 </div>
 
@@ -500,9 +492,9 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                         </FadeIn>
 
                         <FadeIn>
-                            <p className="text-xs md:text-sm text-gray-400 uppercase tracking-[0.15em] leading-relaxed italic">
-                                Every engagement is designed to align technology with accountability.
-                            </p>
+                                <p className="text-xs md:text-sm text-gray-400 uppercase tracking-[0.15em] leading-relaxed italic">
+                                    Every engagement aligns technology with accountability.
+                                </p>
                         </FadeIn>
                     </div>
 

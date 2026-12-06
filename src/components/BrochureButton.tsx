@@ -1,5 +1,5 @@
 import React from 'react';
-import { BROCHURES, BrochureKey, getDocumentDownloadName, isDocumentAvailable } from '../content/brochures';
+import { BROCHURES, BrochureKey, DocumentStatus } from '../content/brochures';
 
 interface BrochureButtonProps {
     k?: BrochureKey;
@@ -10,13 +10,13 @@ interface BrochureButtonProps {
 
 export function BrochureButton({
     k,
-    label,
+    label = "Download brochure (PDF)",
     className = '',
     action = 'preview',
 }: BrochureButtonProps) {
     const document = k ? BROCHURES[k] : undefined;
 
-    if (!isDocumentAvailable(document)) {
+    if (!k || !document || (document.status as DocumentStatus) !== 'available' || !document.pdfUrl) {
         return (
             <span
                 role="status"
@@ -35,7 +35,7 @@ export function BrochureButton({
             href={document.pdfUrl}
             target={isDownload ? undefined : '_blank'}
             rel={isDownload ? undefined : 'noopener noreferrer'}
-            download={isDownload ? getDocumentDownloadName(document) : undefined}
+            download={isDownload ? document.pdfUrl.split('/').pop() : undefined}
             className={`inline-flex items-center justify-center rounded-xl border border-white/15 bg-white/5 px-5 py-3 text-[12px] uppercase tracking-[0.18em] transition-all hover:bg-white/10 ${className}`}
         >
             {label ?? (isDownload ? 'Download document (PDF)' : 'Preview document (PDF)')}

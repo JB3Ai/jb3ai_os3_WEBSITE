@@ -12,10 +12,11 @@ interface VaultVideo {
   title: string;
   description: string;
   category: VaultCategory;
-  source: 'local' | 'youtube';
+  source: 'local' | 'youtube' | 'tiktok';
   url: string;
   thumbnail?: string;
   duration: string;
+  featured?: boolean;
 }
 
 /* ─────────────────── CONSTANTS ─────────────────── */
@@ -44,29 +45,35 @@ const TABS: { key: string; label: string; count: number }[] = [
   { key: 'b', label: 'Briefings', count: 9 },
 ];
 
+const SOURCE_TABS: { key: 'featured' | 'youtube' | 'tiktok'; label: string }[] = [
+  { key: 'featured', label: 'Featured' },
+  { key: 'youtube', label: 'YouTube' },
+  { key: 'tiktok', label: 'TikTok' },
+];
+
 // ──────────────────────────────────────────────────────────────
 // VIDEO CATALOGUE — add entries here as the vault grows
 // ──────────────────────────────────────────────────────────────
 const VIDEOS: VaultVideo[] = [
   // TRANSMISSIONS
-  { id: 'trn-001', ref: 'TRN-001', title: 'OS³ Platform — 60s Broadcast', description: 'High-impact social cut introducing the OS³ governed intelligence kernel to enterprise decision-makers.', category: 's', source: 'youtube', url: 'https://youtu.be/tEnyEt0iiSY', duration: '0:58' },
-  { id: 'trn-002', ref: 'TRN-002', title: 'ShieldAi — Threat Reel', description: 'Rapid-cut social asset showcasing proactive threat neutralization across enterprise infrastructure layers.', category: 's', source: 'youtube', url: 'https://youtu.be/n3i-k--ALiU', duration: '0:32' },
-  { id: 'trn-003', ref: 'TRN-003', title: 'InvestigatorAi — Signal Cut', description: "Social-first visual profile of JB³Ai's forensic intelligence platform built for high-stakes investigations.", category: 's', source: 'youtube', url: 'https://youtu.be/LQXoyAzxNJ0', duration: '1:05' },
+  { id: 'trn-001', ref: 'TRN-001', title: 'OS³ Platform: 60s Broadcast', description: 'High-impact social cut introducing the OS³ governed intelligence kernel to enterprise decision-makers.', category: 's', source: 'youtube', url: 'https://youtu.be/tEnyEt0iiSY', duration: '0:58', featured: true },
+  { id: 'trn-002', ref: 'TRN-002', title: 'ShieldAi: Threat Reel', description: 'Rapid-cut social asset showcasing proactive threat neutralization across enterprise infrastructure layers.', category: 's', source: 'youtube', url: 'https://youtu.be/n3i-k--ALiU', duration: '0:32', featured: true },
+  { id: 'trn-003', ref: 'TRN-003', title: 'InvestigatorAi: Signal Cut', description: "Social-first visual profile of JB³Ai's forensic intelligence platform built for high-stakes investigations.", category: 's', source: 'youtube', url: 'https://youtu.be/LQXoyAzxNJ0', duration: '1:05', featured: true },
   // DEPLOYMENTS
-  { id: 'dep-001', ref: 'DEP-001', title: 'OS³ Dash — Full Walkthrough', description: 'Complete product demonstration of the modular AI operating system. Real-time operational efficiency at enterprise scale.', category: 'd', source: 'youtube', url: 'https://youtu.be/luTYqcmwWL0', duration: '4:22' },
-  { id: 'dep-002', ref: 'DEP-002', title: 'OS³ Voice Grid — Live Demo', description: 'Ultra-low latency voice architecture in action. NLP deployed at the edge in real-time.', category: 'd', source: 'youtube', url: 'https://youtu.be/y5oILVOfHK0', duration: '3:48' },
-  { id: 'dep-003', ref: 'DEP-003', title: 'MindCareAi — Platform Overview', description: 'Adaptive neural network framework for personal growth and emotional intelligence, demonstrated live.', category: 'd', source: 'youtube', url: 'https://youtu.be/r257344f95k', duration: '5:10' },
+  { id: 'dep-001', ref: 'DEP-001', title: 'OS³ Dash: Full Walkthrough', description: 'Complete product demonstration of the modular AI operating system. Real-time operational efficiency at enterprise scale.', category: 'd', source: 'youtube', url: 'https://youtu.be/luTYqcmwWL0', duration: '4:22', featured: true },
+  { id: 'dep-002', ref: 'DEP-002', title: 'OS³ Voice Grid: Live Demo', description: 'Ultra-low latency voice architecture in action. NLP deployed at the edge in real-time.', category: 'd', source: 'youtube', url: 'https://youtu.be/y5oILVOfHK0', duration: '3:48', featured: true },
+  { id: 'dep-003', ref: 'DEP-003', title: 'MindCareAi: Platform Overview', description: 'Adaptive neural network framework for personal growth and emotional intelligence, demonstrated live.', category: 'd', source: 'youtube', url: 'https://youtu.be/r257344f95k', duration: '5:10', featured: true },
   // BRIEFINGS
-  { id: 'brf-001', ref: 'BRF-001', title: 'OS³ Kernel — Architecture Deep Dive', description: 'Executive-level technical briefing on the governed intelligence kernel. Auditable, controlled, enterprise-ready.', category: 'b', source: 'youtube', url: 'https://youtu.be/ADj33oWqv7g', duration: '12:34' },
-  { id: 'brf-002', ref: 'BRF-002', title: 'Intelligence Managed — Onboarding', description: 'Structured onboarding briefing for enterprise clients deploying fully managed JB³Ai intelligence services.', category: 'b', source: 'youtube', url: 'https://youtu.be/1cVZU5uBae8', duration: '08:17' },
-  { id: 'brf-003', ref: 'BRF-003', title: 'AI Governance — Masterclass', description: 'In-depth learning on compliance architecture, ethical deployment, and risk management within OS³.', category: 'b', source: 'youtube', url: 'https://youtu.be/M5r9ao-zjHo', duration: '15:02' },
+  { id: 'brf-001', ref: 'BRF-001', title: 'OS³ Kernel: Architecture Deep Dive', description: 'Executive-level technical briefing on the governed intelligence kernel. Auditable, controlled, enterprise-ready.', category: 'b', source: 'youtube', url: 'https://youtu.be/ADj33oWqv7g', duration: '12:34', featured: true },
+  { id: 'brf-002', ref: 'BRF-002', title: 'Intelligence Managed: Onboarding', description: 'Structured onboarding briefing for enterprise clients deploying fully managed JB³Ai intelligence services.', category: 'b', source: 'youtube', url: 'https://youtu.be/1cVZU5uBae8', duration: '08:17', featured: true },
+  { id: 'brf-003', ref: 'BRF-003', title: 'AI Governance: Masterclass', description: 'In-depth learning on compliance architecture, ethical deployment, and risk management within OS³.', category: 'b', source: 'youtube', url: 'https://youtu.be/M5r9ao-zjHo', duration: '15:02', featured: true },
   // EXTENDED
-  { id: 'ext-001', ref: 'EXT-001', title: 'JB³Ai — Extended Briefing I', description: 'Extended intelligence briefing covering advanced OS³ capabilities and enterprise deployment scenarios.', category: 'b', source: 'youtube', url: 'https://youtu.be/qlcn6eoWUf8', duration: '10:00' },
-  { id: 'ext-002', ref: 'EXT-002', title: 'JB³Ai — Extended Briefing II', description: 'Continuation briefing on governed AI integration, operational architecture, and real-world deployment impact.', category: 'b', source: 'youtube', url: 'https://youtu.be/-A-Jecn_snw', duration: '10:00' },
-  { id: 'ext-003', ref: 'EXT-003', title: 'JB³Ai — Extended Briefing III', description: 'Strategic overview of JB³Ai intelligence operations and platform evolution across enterprise verticals.', category: 'b', source: 'youtube', url: 'https://youtu.be/ZhoKerlOmsM', duration: '10:00' },
-  { id: 'ext-004', ref: 'EXT-004', title: 'JB³Ai — Extended Briefing IV', description: 'Advanced briefing on next-generation AI deployment frameworks and enterprise integration pathways.', category: 'b', source: 'youtube', url: 'https://youtu.be/OB4EOujdvws', duration: '10:00' },
-  { id: 'ext-005', ref: 'EXT-005', title: 'Isikolo AI — Extended Briefing', description: 'Extended briefing on accessible educational intelligence and zero-cost AI deployment across South African classrooms.', category: 'b', source: 'youtube', url: 'https://youtu.be/IQnM2uDoVQ0', duration: '10:00' },
-  { id: 'ext-006', ref: 'EXT-006', title: 'OS³ Voice Grid — Extended Briefing', description: 'Deep-dive briefing on multilingual voice workflows, high-volume call automation, and qualification pipelines.', category: 'b', source: 'youtube', url: 'https://youtu.be/f1uMKVptX7k', duration: '10:00' },
+  { id: 'ext-001', ref: 'EXT-001', title: 'JB³Ai: Extended Briefing I', description: 'Extended intelligence briefing covering advanced OS³ capabilities and enterprise deployment scenarios.', category: 'b', source: 'youtube', url: 'https://youtu.be/qlcn6eoWUf8', duration: '10:00', featured: true },
+  { id: 'ext-002', ref: 'EXT-002', title: 'JB³Ai: Extended Briefing II', description: 'Continuation briefing on governed AI integration, operational architecture, and real-world deployment impact.', category: 'b', source: 'youtube', url: 'https://youtu.be/-A-Jecn_snw', duration: '10:00', featured: true },
+  { id: 'ext-003', ref: 'EXT-003', title: 'JB³Ai: Extended Briefing III', description: 'Strategic overview of JB³Ai intelligence operations and platform evolution across enterprise verticals.', category: 'b', source: 'youtube', url: 'https://youtu.be/ZhoKerlOmsM', duration: '10:00', featured: true },
+  { id: 'ext-004', ref: 'EXT-004', title: 'JB³Ai: Extended Briefing IV', description: 'Advanced briefing on next-generation AI deployment frameworks and enterprise integration pathways.', category: 'b', source: 'youtube', url: 'https://youtu.be/OB4EOujdvws', duration: '10:00', featured: true },
+  { id: 'ext-005', ref: 'EXT-005', title: 'Isikolo AI: Extended Briefing', description: 'Extended briefing on accessible educational intelligence and zero-cost AI deployment across South African classrooms.', category: 'b', source: 'youtube', url: 'https://youtu.be/IQnM2uDoVQ0', duration: '10:00', featured: true },
+  { id: 'ext-006', ref: 'EXT-006', title: 'OS³ Voice Grid: Extended Briefing', description: 'Deep-dive briefing on multilingual voice workflows, high-volume call automation, and qualification pipelines.', category: 'b', source: 'youtube', url: 'https://youtu.be/f1uMKVptX7k', duration: '10:00', featured: true },
 ];
 
 /* ─────────────────── CURSOR EFFECTS HOOK ─────────────────── */
@@ -372,14 +379,24 @@ const VaultCard: React.FC<{
 
 /* ─────────────────── PAGE ─────────────────── */
 export const VideoVaultPage: React.FC<{ onNavigate: (m: AppModule) => void }> = ({ onNavigate }) => {
+  const [activeSource, setActiveSource] = useState<'featured' | 'youtube' | 'tiktok'>('featured');
   const [activeCat, setActiveCat] = useState<string>('all');
   const [playingId, setPlayingId] = useState<string | null>(null);
   const { spotlightRef, orbRef, ringRef, expandRing, shrinkRing, expandOrbForCard, resetOrbForCard } = useCursorEffects();
 
-  const filtered = activeCat === 'all' ? VIDEOS : VIDEOS.filter(v => v.category === activeCat);
+  const sourceFiltered = activeSource === 'featured'
+    ? VIDEOS.filter(v => v.featured === true)
+    : activeSource === 'youtube'
+      ? VIDEOS.filter(v => v.source === 'youtube')
+      : VIDEOS.filter(v => v.source === 'tiktok');
+
+  const filtered = activeCat === 'all' ? sourceFiltered : sourceFiltered.filter(v => v.category === activeCat);
 
   // Update tab counts dynamically
   const counts: Record<string, number> = {
+    featured: VIDEOS.filter(v => v.featured === true).length,
+    youtube: VIDEOS.filter(v => v.source === 'youtube').length,
+    tiktok: VIDEOS.filter(v => v.source === 'tiktok').length,
     all: VIDEOS.length,
     s: VIDEOS.filter(v => v.category === 's').length,
     d: VIDEOS.filter(v => v.category === 'd').length,
@@ -468,7 +485,7 @@ export const VideoVaultPage: React.FC<{ onNavigate: (m: AppModule) => void }> = 
 
           {/* Subtitle */}
           <p className="mt-5 text-[15px] font-light text-white/38 max-w-[500px] mx-auto leading-[1.7] tracking-[.03em]">
-            Enterprise media intelligence. Products, transmissions, and tactical briefings — all in one governed vault.
+            Enterprise media intelligence. Products, transmissions, and tactical briefings. All in one governed vault.
           </p>
         </motion.div>
 
@@ -502,7 +519,24 @@ export const VideoVaultPage: React.FC<{ onNavigate: (m: AppModule) => void }> = 
             </div>
           </div>
 
-          {/* Tabs */}
+          {/* Source Tabs */}
+          <div className="flex flex-wrap gap-1.5 mb-8">
+            {SOURCE_TABS.map(tab => (
+              <button
+                key={tab.key}
+                onClick={() => { setActiveSource(tab.key); setActiveCat('all'); setPlayingId(null); }}
+                className={`font-['Orbitron',monospace] text-[9px] font-bold tracking-[.18em] uppercase px-6 py-2.5 border backdrop-blur-sm transition-all duration-250 ${
+                  activeSource === tab.key
+                    ? 'bg-gradient-to-br from-[#39FF88] to-[#8B5CFF] border-transparent text-black'
+                    : 'border-white/10 bg-[#1a2333]/50 text-white/38 hover:text-white hover:border-[#39FF88]/25'
+                }`}
+              >
+                {tab.label} <span className="text-[8px] opacity-60 ml-1">{String(counts[tab.key]).padStart(2, '0')}</span>
+              </button>
+            ))}
+          </div>
+
+          {/* Category Tabs */}
           <div className="flex flex-wrap gap-1.5 mb-10">
             {TABS.map(tab => (
               <button
@@ -529,7 +563,7 @@ export const VideoVaultPage: React.FC<{ onNavigate: (m: AppModule) => void }> = 
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.25 }}
-              className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 mb-24"
+              className={`grid gap-4 mb-24 ${activeSource === 'tiktok' ? 'grid-cols-1 md:grid-cols-2 lg:grid-cols-3' : 'grid-cols-1 md:grid-cols-2 xl:grid-cols-3'}`}
             >
               {filtered.map((video, i) => (
                 <VaultCard
@@ -547,14 +581,18 @@ export const VideoVaultPage: React.FC<{ onNavigate: (m: AppModule) => void }> = 
 
           {filtered.length === 0 && (
             <div className="text-center py-32 space-y-4">
-              <p className="text-[10px] text-white/18 uppercase tracking-[.3em] font-bold">No records in this category yet</p>
+              {activeSource === 'tiktok' ? (
+                <p className="text-[10px] text-white/18 uppercase tracking-[.3em] font-bold">TikTok archive coming online.</p>
+              ) : (
+                <p className="text-[10px] text-white/18 uppercase tracking-[.3em] font-bold">No records in this category yet</p>
+              )}
             </div>
           )}
 
           {/* Inline footer */}
           <div className="border-t border-[#39FF88]/10 py-7 flex flex-col sm:flex-row items-center justify-between gap-4 mb-10">
             <span className="font-['Orbitron',monospace] text-[9px] font-bold tracking-[.2em] uppercase text-white/18">
-              JB³Ai Corporation — VVault v1.0
+              JB³Ai Corporation | VVault v1.0
             </span>
             <span className="font-mono text-[9px] tracking-[.15em] text-white/18">
               {new Date().toISOString().replace('T', ' ').substring(0, 19)} UTC

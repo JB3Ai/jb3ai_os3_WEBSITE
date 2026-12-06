@@ -24,6 +24,7 @@ export interface ModuleItem {
   category: ProductCategory;
   isFlagship?: boolean;
   demoPath: string;
+  pdfUrl?: string;
   primaryPdf?: DocumentLink;
   secondaryPdf?: DocumentLink;
   tertiaryPdf?: DocumentLink;
@@ -46,8 +47,7 @@ export const MODULES: ModuleItem[] = [
     category: 'Business & Automation',
     isFlagship: true,
     demoPath: '/demo?app=superagents',
-    primaryPdf: { label: 'Cutsheet', documentId: 'os3dash' },
-    secondaryPdf: { label: 'Brochure', documentId: 'os3dash' },
+    primaryPdf: { label: 'Brochure', documentId: 'os3dash' },
   },
   {
     id: 'clipboard-ai', demoId: 'clipboard', title: 'ClipboardAI', tag: 'Encrypted Comms',
@@ -78,6 +78,7 @@ export const MODULES: ModuleItem[] = [
     id: 'isikolo-ai', demoId: 'isikolo', title: 'Isikolo AI', tag: 'Educational CSR',
     description: 'Accessible Educational Intelligence. Zero-cost AI platform preloaded with South African school curriculum.',
     category: 'Education & Social Impact',
+    isFlagship: true,
     demoPath: '/demo?app=isikolo',
     primaryPdf: { label: 'Cutsheet', documentId: 'isikolo' },
     secondaryPdf: { label: 'Brochure', documentId: 'isikoloLearners' },
@@ -108,6 +109,8 @@ export const MODULES: ModuleItem[] = [
     primaryPdf: { label: 'Brochure', documentId: 'investment' },
   },
 ];
+
+export const FLAGSHIP_MODULES: ModuleItem[] = MODULES.filter((module) => module.isFlagship === true);
 
 const DocumentLinkItem: React.FC<{ link: DocumentLink }> = ({ link }) => {
   const document = BROCHURES[link.documentId];
@@ -181,12 +184,13 @@ export interface ModuleGridProps {
   onSelect?: (id: string) => void;
   onNavigate?: (module: AppModule) => void;
   selectedId?: string;
+  flagshipOnly?: boolean;
   modules?: ModuleItem[];
 }
 
-export const FLAGSHIP_MODULES = MODULES.filter((module) => module.isFlagship);
+export const ModuleGrid: React.FC<ModuleGridProps> = ({ onSelect, onNavigate, selectedId, flagshipOnly = false, modules: propsModules }) => {
+  const modules = flagshipOnly ? FLAGSHIP_MODULES : (propsModules ?? MODULES);
 
-export const ModuleGrid: React.FC<ModuleGridProps> = ({ onSelect, onNavigate, selectedId, modules = MODULES }) => {
   const handleClick = (module: ModuleItem) => {
     const id = module.demoId || module.id;
     if (onSelect) return onSelect(id);
@@ -200,6 +204,7 @@ export const ModuleGrid: React.FC<ModuleGridProps> = ({ onSelect, onNavigate, se
         const isSelected = selectedId === module.id || selectedId === module.demoId;
         const document = module.primaryPdf ? BROCHURES[module.primaryPdf.documentId] : undefined;
         const available = isDocumentAvailable(document);
+
         return (
           <div
             key={module.id}
@@ -214,7 +219,7 @@ export const ModuleGrid: React.FC<ModuleGridProps> = ({ onSelect, onNavigate, se
             <div className="mt-6 flex items-center justify-between gap-3 border-t border-slate-800 pt-6 text-sm text-slate-400">
               {available ? (
                 <a
-                  href={document.pdfUrl}
+                  href={document!.pdfUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={(event) => event.stopPropagation()}

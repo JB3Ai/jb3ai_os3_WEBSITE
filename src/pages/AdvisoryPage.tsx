@@ -37,10 +37,10 @@ export const AdvisoryPage: React.FC<AdvisoryPageProps> = ({ onNavigate }) => {
                         </FadeIn>
                         <FadeIn className="space-y-10">
                             <p className="text-lg md:text-xl text-white font-light leading-relaxed uppercase tracking-tight">
-                                We believe that AI is not the product; structure is the product. Through our 40/40/20 Systems Model, we dedicate 40% of our focus to Advisory and Design to ensure your business architecture is optimized before any technology is deployed.
+                                We believe that AI is not the product; structure is the product. Through our 40/40/20 Systems Model, we dedicate 40% of our focus to Advisory and Design so your business architecture is optimized before any technology is deployed.
                             </p>
                             <p className="text-sm md:text-base text-gray-400 uppercase tracking-[0.15em] leading-relaxed">
-                                Our master tune-up service includes business diagnostics and systems alignment sessions to ensure the OS³ Dashboard and its AI Agents serve a coherent, high-performance strategy.
+                                Our master tune-up service includes business diagnostics and systems alignment sessions so the OS³ Dashboard and its AI Agents serve a coherent strategy.
                             </p>
 
                             <div className="pt-8 flex flex-wrap gap-4">
@@ -80,10 +80,10 @@ export const AdvisoryPage: React.FC<AdvisoryPageProps> = ({ onNavigate }) => {
 
                         <FadeIn className="space-y-8 border-t border-gray-900 pt-12">
                             <p className="text-sm text-gray-500 uppercase tracking-[0.15em] leading-relaxed">
-                                Implementations are supported by advisory oversight to ensure adoption, clarity, and long-term operational integrity.
+                                Implementations are supported by advisory oversight for adoption, clarity, and long-term operational integrity.
                             </p>
                             <p className="text-sm text-gray-400 uppercase tracking-[0.15em] leading-relaxed font-bold">
-                                For organizations requiring deeper involvement, JB³Ai provides ongoing advisory, optimization, and acceleration services. This ensures the system evolves alongside the organization, rather than becoming static or misaligned over time.
+                                For organizations requiring deeper involvement, JB³Ai provides ongoing advisory, optimization, and acceleration services. The system evolves alongside the organization, rather than becoming static or misaligned over time.
                             </p>
                             <p className="text-sm text-gray-500 uppercase tracking-[0.15em] leading-relaxed italic border-l border-gray-900 pl-8">
                                 No two engagements are identical. OS³ is flexible by design, but never deployed without structure.
@@ -100,7 +100,7 @@ export const AdvisoryPage: React.FC<AdvisoryPageProps> = ({ onNavigate }) => {
                                 Organizations That Require <br /> <span className="text-gray-500">Control, Not Experiments</span>
                             </h3>
                             <p className="text-lg text-gray-400 font-light leading-relaxed uppercase tracking-tight">
-                                JB³Ai Advisory is designed for leaders and organizations operating in complex, high-trust, or high-risk environments.
+                                JB³Ai Advisory serves leaders and organizations operating in complex, high-trust, or high-risk environments.
                             </p>
                             <p className="text-base text-gray-400 font-light leading-relaxed uppercase tracking-tight">
                                 We work with CEOs, founders, business owners, executives, operators, IT and security leaders, legal professionals, and advisory teams.
@@ -109,7 +109,7 @@ export const AdvisoryPage: React.FC<AdvisoryPageProps> = ({ onNavigate }) => {
                                 Our clients range from SMEs scaling operations to enterprises managing distributed intelligence, automation, and governance across teams or regions.
                             </p>
                             <p className="text-sm text-gray-400 uppercase tracking-[0.15em] leading-relaxed italic border-l border-gray-900 pl-8">
-                                If your organization values accountability, clarity, and long-term operational resilience, advisory-led engagement ensures that technology remains a strategic asset.
+                                If your organization values accountability, clarity, and long-term operational resilience, advisory-led engagement keeps technology a strategic asset.
                             </p>
                         </FadeIn>
 
