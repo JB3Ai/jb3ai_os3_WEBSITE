@@ -26,6 +26,8 @@ export const CorporateFooter: React.FC<CorporateFooterProps> = ({ onNavigate }) 
 
         <p className="text-[11px]">
           © {new Date().getFullYear()} JB3Ai. All rights reserved.
+          <br />
+          <span className="font-mono text-slate-600 uppercase tracking-wider">JB³AI | BUILD {import.meta.env.BUILD_COMMIT}</span>
         </p>
       </div>
     </footer>

@@ -592,7 +592,7 @@ export const VideoVaultPage: React.FC<{ onNavigate: (m: AppModule) => void }> = 
           {/* Inline footer */}
           <div className="border-t border-[#39FF88]/10 py-7 flex flex-col sm:flex-row items-center justify-between gap-4 mb-10">
             <span className="font-['Orbitron',monospace] text-[9px] font-bold tracking-[.2em] uppercase text-white/18">
-              JB³Ai Corporation | VVault v1.0
+              JB³Ai Corporation | VVault v1.0 | BUILD {import.meta.env.BUILD_COMMIT}
             </span>
             <span className="font-mono text-[9px] tracking-[.15em] text-white/18">
               {new Date().toISOString().replace('T', ' ').substring(0, 19)} UTC
