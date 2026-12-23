@@ -13,90 +13,90 @@ export const PAGE_METADATA: Record<AppModule, { title: string; description: stri
     path: "os3"
   },
   [AppModule.APPS_LIST]: {
-    title: "Applications | JB³Ai",
-    description: "Explore JB³Ai applications integrated into OS³ Dash, including Investigator AI, Shield AI, and MindCare AI.",
+    title: "Applications | JB³",
+    description: "Explore JB³ applications integrated into OS³ Dash, including Investigator AI, Shield AI, and MindCare AI.",
     path: "apps"
   },
   [AppModule.SERVICES_HUB]: {
-    title: "Services | JB³Ai",
+    title: "Services | JB³",
     description: "Consulting, automation, and advisory services to design, deploy, and govern intelligent systems.",
     path: "services"
   },
   [AppModule.INVESTIGATOR_AI]: {
-    title: "Investigator AI | JB³Ai Application",
+    title: "Investigator AI | JB³ Application",
     description: "Deep-search forensic tool for internal data discovery and trend synthesis across silos.",
     path: "apps/investigator-ai"
   },
   [AppModule.SHIELD_AI]: {
-    title: "Shield AI | JB³Ai Application",
+    title: "Shield AI | JB³ Application",
     description: "Real-time governance monitoring and automated compliance reporting for all AI outputs.",
     path: "apps/shield-ai"
   },
   [AppModule.MINDCARE_AI]: {
-    title: "MindCare AI | JB³Ai Application",
+    title: "MindCare AI | JB³ Application",
     description: "Supportive intelligence layer for team wellness and cognitive load optimization in high-stakes environments.",
     path: "apps/mindcare-ai"
   },
   [AppModule.CONSULTING]: {
-    title: "Consulting | JB³Ai Services",
+    title: "Consulting | JB³ Services",
     description: "Strategic advisory services to design, deploy, and govern intelligent systems.",
     path: "services/consulting"
   },
   [AppModule.ACCELERATOR]: {
-    title: "Accelerator | JB³Ai Services",
+    title: "Accelerator | JB³ Services",
     description: "A high-speed development framework for building and deploying custom internal OS extensions.",
     path: "services/accelerator"
   },
   [AppModule.CONTACT]: {
-    title: "Contact | JB³Ai",
-    description: "Request technical briefings and engage with the JB³Ai advisory team.",
+    title: "Contact | JB³",
+    description: "Request technical briefings and engage with the JB³ advisory team.",
     path: "contact"
   },
   [AppModule.WORKSPACE]: {
-    title: "OS³ Dash Demo | JB³Ai",
+    title: "OS³ Dash Demo | JB³",
     description: "Demonstration environment for OS³ Dash. Access is gated and governed.",
     path: "demo",
     robots: "noindex, nofollow"
   },
   [AppModule.NEURAL_CORE]: {
-    title: "Neural Core | JB³Ai",
+    title: "Neural Core | JB³",
     description: "Central intelligence sync and neural processing unit for OS³ Dash.",
     robots: "noindex, nofollow"
   },
   [AppModule.MEDIA_LAB]: {
-    title: "Media Lab | JB³Ai",
+    title: "Media Lab | JB³",
     description: "High-fidelity institutional asset rendering and media synthesis.",
     robots: "noindex, nofollow"
   },
   [AppModule.PHONE_SYSTEM]: {
-    title: "Phone System | JB³Ai",
+    title: "Phone System | JB³",
     description: "Governed telephony and communications infrastructure.",
     robots: "noindex, nofollow"
   },
   [AppModule.MOTION_LAB]: {
-    title: "Motion Lab | JB³Ai",
+    title: "Motion Lab | JB³",
     description: "VEO Loop Engine for institutional motion asset synthesis.",
     robots: "noindex, nofollow"
   },
   [AppModule.CLIENT_ZONE]: {
-    title: "Client Zone | JB³Ai",
+    title: "Client Zone | JB³",
     description: "Secure client portal for institutional workspace management.",
     robots: "noindex, nofollow"
   },
   [AppModule.TRUST]: {
-    title: "Trust & Integrity | JB³Ai",
+    title: "Trust & Integrity | JB³",
     description: "Foundational principles of verifiable trust and engineered integrity in AI systems."
   },
   [AppModule.GOVERNANCE]: {
-    title: "Governance | JB³Ai",
+    title: "Governance | JB³",
     description: "Operational governance frameworks for controlled intelligence environments."
   },
   [AppModule.SECURITY]: {
-    title: "Security | JB³Ai",
+    title: "Security | JB³",
     description: "Zero-trust architecture and security protocols protecting intelligence assets."
   },
   [AppModule.COMPLIANCE]: {
-    title: "Compliance | JB³Ai",
+    title: "Compliance | JB³",
     description: "Regulatory alignment and standards adherence for automated systems."
   }
 };
@@ -182,7 +182,7 @@ export const getStructuredData = (module: AppModule) => {
     schemas.push({
       ...baseData,
       "@type": "Organization",
-      "name": "JB³Ai",
+      "name": "JB³",
       "url": "https://jb3ai.com",
       "description": PAGE_METADATA[AppModule.HOME].description
     });
@@ -194,7 +194,7 @@ export const getStructuredData = (module: AppModule) => {
       "@type": "Product",
       "name": "OS³ Dash",
       "description": PAGE_METADATA[AppModule.OS3_INFO].description,
-      "brand": { "@type": "Brand", "name": "JB³Ai" }
+      "brand": { "@type": "Brand", "name": "JB³" }
     });
     schemas.push(breadcrumb([{ name: "Home", item: "" }, { name: "OS³ Dash", item: "os3" }]));
   }

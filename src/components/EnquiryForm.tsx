@@ -5,7 +5,7 @@ const FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLScb1_01fgeZCcG7vUr3v-
 export const EnquiryForm: React.FC = () => (
   <div className="w-full min-w-0 space-y-4">
     <iframe
-      title="JB3Ai enquiry form"
+      title="JB³ enquiry form"
       src={`${FORM_URL}?embedded=true`}
       width="640"
       height="1485"

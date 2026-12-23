@@ -108,7 +108,7 @@ export const DemoPortalPage: React.FC<DemoPortalPageProps> = ({ onNavigate }) =>
             <p className="text-[10px] uppercase tracking-[0.35em] text-slate-400">System Status</p>
             <h1 className="text-2xl font-bold tracking-tight text-white md:text-4xl">OS³ Demo Environment Online</h1>
             <p className="max-w-3xl text-sm leading-7 text-slate-400">
-              Launch a sandboxed experience for each module and keep the preview aligned with JB3Ai's dashboard design.
+              Launch a sandboxed experience for each module and keep the preview aligned with JB³'s dashboard design.
             </p>
           </div>
           <button
@@ -116,7 +116,7 @@ export const DemoPortalPage: React.FC<DemoPortalPageProps> = ({ onNavigate }) =>
             className="inline-flex items-center gap-2 rounded-full border border-slate-700 bg-slate-900/80 px-5 py-3 text-[12px] font-semibold uppercase tracking-[0.25em] text-slate-100 transition hover:border-slate-500 hover:bg-slate-800"
           >
             <ArrowLeft className="h-4 w-4" />
-            Return to JB³Ai
+            Return to JB³
           </button>
         </div>
 
@@ -126,7 +126,7 @@ export const DemoPortalPage: React.FC<DemoPortalPageProps> = ({ onNavigate }) =>
               <div>
                 <p className="text-[10px] uppercase tracking-[0.35em] text-slate-400">Application Grid</p>
                 <h2 className="mt-2 text-3xl font-semibold text-white">OS³ Module Matrix</h2>
-                <p className="mt-2 text-sm leading-7 text-slate-400">A unified 3x3 interface that mirrors the JB³Ai dashboard experience.</p>
+                <p className="mt-2 text-sm leading-7 text-slate-400">A unified 3x3 interface that mirrors the JB³ dashboard experience.</p>
               </div>
               <button
                 onClick={() => openFullDemo()}

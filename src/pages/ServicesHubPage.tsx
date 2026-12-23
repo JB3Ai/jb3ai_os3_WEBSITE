@@ -68,7 +68,7 @@ export const ServicesHubPage: React.FC<ServicesHubPageProps> = ({ onNavigate }) 
                         </div>
                         <div className="flex flex-col justify-center gap-6">
                             <CtaBlock onNavigate={onNavigate} />
-                            <BrochureButton k="consulting" label="Service Guide (PDF)" />
+                            <BrochureButton k="consultingAccelerator" label="Service Guide (PDF)" />
                         </div>
                     </FadeIn>
                 </section>

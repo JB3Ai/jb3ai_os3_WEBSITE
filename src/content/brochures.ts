@@ -22,106 +22,131 @@ const image = {
     satellite: 'https://images.unsplash.com/photo-1635070041078-e363dbe005cb?q=80&w=2070&auto=format&fit=crop',
 } as const;
 
-// This is the only document registry. A file may be marked available only after it
-// exists in public/assets/pdfs and its bytes begin with a valid PDF signature (%PDF-).
 export const DOCUMENTS = {
     os3dash: {
-        id: 'os3dash', title: 'OS³ Dash', category: 'Enterprise Operations',
-        description: 'The modular AI operating system designed for enterprise-scale integration and real-time operational efficiency.',
-        pdfUrl: '/assets/pdfs/JB3-OS3-Dash-The-Operating-SystemF1.pdf', imageUrl: image.operations, featured: true, status: 'placeholder',
+        id: 'os3dash', title: 'OS³ Dash', category: 'OS³ CORE',
+        description: 'The modular AI operating system designed for enterprise-scale integration.',
+        pdfUrl: '/documents/JB³ OS³ Dash The Operating SystemF1.pdf', imageUrl: image.operations, featured: true, status: 'available',
     },
-    investigator: {
-        id: 'investigator', title: 'Investigator AI', category: 'Legal & Compliance',
-        description: 'Advanced forensic intelligence platform for deep-dive investigations and automated evidence synthesis.',
-        pdfUrl: '/assets/pdfs/FINAL-V2-JB3Ai-Forensic-Intelligence-Systems-Overview-F1.pdf', imageUrl: image.security, featured: true, status: 'placeholder',
+    businessIntelligenceCatalogue: {
+        id: 'businessIntelligenceCatalogue', title: 'Business Intelligence Reports Catalogue', category: 'BUSINESS & ADVISORY',
+        description: 'The 2026 catalogue of JB³ business intelligence and research deliverables.',
+        pdfUrl: '/documents/JB3_Business_Intelligence_Reports_Catalogue_2026_v2_F1.pdf', imageUrl: image.advisory, status: 'available',
     },
-    shield: {
-        id: 'shield', title: 'Shield AI', category: 'Cybersecurity Teams',
-        description: 'Silent, proactive protection layering that neutralizes threats before they reach core infrastructure.',
-        pdfUrl: '/assets/pdfs/Dual-Layer-Intelligencetar-JBF1.pdf', imageUrl: image.security, status: 'placeholder',
-    },
-    voicegrid: {
-        id: 'voicegrid', title: 'OS³ VoiceGrid', category: 'Communications',
-        description: 'Intelligent, low-latency voice architecture integrating natural language processing at the edge.',
-        pdfUrl: '/assets/pdfs/OS3-VOICEGRID-CUTSHEET.pdf', imageUrl: image.voice, featured: true, status: 'placeholder',
-    },
-    isikolo: {
-        id: 'isikolo', title: 'Isikolo AI', category: 'Education',
-        description: 'Accessible educational intelligence designed for South African learners and curriculum environments.',
-        pdfUrl: '/assets/pdfs/OS3-ISIKOLOAI-CUTSHEET.pdf', imageUrl: image.education, featured: true, status: 'placeholder',
-    },
-    coreBriefing: {
-        id: 'coreBriefing', title: 'Intelligence Managed', category: 'Managed Services',
-        description: 'A briefing on managed intelligence services and the OS³ core platform.',
-        pdfUrl: '/assets/pdfs/OS3-Core-Platform-Briefings-WEB-F1.pdf', imageUrl: image.intelligence, status: 'placeholder',
-    },
-    consulting: {
-        id: 'consulting', title: 'Consulting & Accelerator', category: 'Advisory',
+    consultingAccelerator: {
+        id: 'consultingAccelerator', title: 'Consulting & Accelerator', category: 'BUSINESS & ADVISORY',
         description: 'Strategic roadmaps and high-impact deployment frameworks for practical AI transformation.',
-        pdfUrl: '/assets/pdfs/JB3-Consulting-Accelerator-F1.pdf', imageUrl: image.advisory, featured: true, status: 'placeholder',
+        pdfUrl: '/documents/JB3_Consulting & Accelerator_F1.pdf', imageUrl: image.advisory, featured: true, status: 'available',
     },
-    intelligenceCatalogue: {
-        id: 'intelligenceCatalogue', title: 'Business Intelligence Reports Catalogue', category: 'Corporate Material',
-        description: 'The 2026 catalogue of JB³Ai business intelligence and research deliverables.',
-        pdfUrl: '/assets/pdfs/JB3_Business_Intelligence_Reports_Catalogue_2026_v2_F1.pdf', imageUrl: image.advisory, status: 'placeholder',
-    },
-    investment: {
-        id: 'investment', title: 'Investment Intelligence in Motion', category: 'Investment Intelligence',
-        description: 'A strategic overview of quantitative intelligence modelling and institutional asset oversight.',
-        pdfUrl: '/assets/pdfs/JBInvestment-Intelligence-in-Motion-V2-F1.pdf', imageUrl: image.intelligence, status: 'placeholder',
-    },
-    sentinelEye: {
-        id: 'sentinelEye', title: 'The Sentinel Eye', category: 'Aerial Intelligence',
-        description: 'Global satellite overlay and surveillance intelligence for logistical and security oversight.',
-        pdfUrl: '/assets/pdfs/Global-Satellite-Overlay-The-Sentinel-EyeF1.pdf', imageUrl: image.satellite, status: 'placeholder',
-    },
-    investigatorCutsheet: {
-        id: 'investigatorCutsheet', title: 'Investigator AI Cutsheet', category: 'Product Brief', description: 'Technical product cutsheet for Investigator AI.',
-        pdfUrl: '/assets/pdfs/OS3-INVESTIGATOR_CUTSHEET_WEB.pdf', status: 'placeholder',
+    superagents: {
+        id: 'superagents', title: 'SuperAgents Operating System', category: 'OS³ CORE',
+        description: 'Technical overview of the SuperAgents operating system within OS³.',
+        pdfUrl: '/documents/JB3Ai_Super_Agent_Operating_System_V5.pdf', imageUrl: image.intelligence, status: 'available',
     },
     investigatorDash: {
-        id: 'investigatorDash', title: 'Investigator AI Dash Brief', category: 'Product Brief', description: 'Platform brief for Investigator AI within OS³ Dash.',
-        pdfUrl: '/assets/pdfs/JB3InvestigatorAi-VER1-Dash.pdf', status: 'placeholder',
+        id: 'investigatorDash', title: 'Investigator Dashboard', category: 'INTELLIGENCE & INVESTIGATION',
+        description: 'Platform brief for Investigator AI within OS³ Dash.',
+        pdfUrl: '/documents/JB3InvestigatorAi VER2 DashF1.pdf', imageUrl: image.security, status: 'available',
     },
-    investigatorOpen: {
-        id: 'investigatorOpen', title: 'Investigator AI Open Briefing', category: 'Product Brief', description: 'Open briefing for Investigator AI.',
-        pdfUrl: '/assets/pdfs/CHECK-OS3-INVESTIGATORAI-OPEN.pdf', status: 'placeholder',
+    investmentIntelligence: {
+        id: 'investmentIntelligence', title: 'Investment Intelligence in Motion', category: 'BUSINESS & ADVISORY',
+        description: 'A strategic overview of quantitative intelligence modelling and institutional asset oversight.',
+        pdfUrl: '/documents/JBInvestment Intelligence in MotionV2_F!.pdf', imageUrl: image.intelligence, status: 'available',
     },
-    clipboard: {
-        id: 'clipboard', title: 'ClipboardAI', category: 'Product Brief', description: 'Technical product brief for secure containerized communications.',
-        pdfUrl: '/assets/pdfs/OS3-CLIPBOARDAI.pdf', status: 'placeholder',
+    clipboardai: {
+        id: 'clipboardai', title: 'ClipboardAI', category: 'COMMUNICATIONS',
+        description: 'Technical product brief for secure containerized communications.',
+        pdfUrl: '/documents/OS³ CLIPBOARDAI.pdf', status: 'available',
     },
-    voicegridInfrastructure: {
-        id: 'voicegridInfrastructure', title: 'Sovereign VoiceGrid Infrastructure Manual', category: 'Technical Document', description: 'Infrastructure manual for sovereign VoiceGrid deployments.',
-        pdfUrl: '/assets/pdfs/Sovereign-VOICEGRID-V2-Infrastructure-ManualF1.pdf', status: 'placeholder',
+    corePlatformBriefing: {
+        id: 'corePlatformBriefing', title: 'Core Platform Briefing', category: 'OS³ CORE',
+        description: 'A briefing on managed intelligence services and the OS³ core platform.',
+        pdfUrl: '/documents/OS³ Core Platform Briefings WEB F1.pdf', imageUrl: image.intelligence, status: 'available',
     },
-    voicegridBrief: {
-        id: 'voicegridBrief', title: 'OS³ VoiceGrid Platform Brief', category: 'Product Brief', description: 'Platform overview for OS³ VoiceGrid.',
-        pdfUrl: '/assets/pdfs/OS3-VER1-Voice-Grid_F1.pdf', status: 'placeholder',
-    },
-    isikoloLearners: {
-        id: 'isikoloLearners', title: 'Isikolo AI for Learners', category: 'Education', description: 'Learner-facing introduction to Isikolo AI.',
-        pdfUrl: '/assets/pdfs/IsikoloAi-for-learnersF1.pdf', status: 'placeholder',
-    },
-    isikoloStory: {
-        id: 'isikoloStory', title: 'The Bridge of Voices', category: 'Education', description: 'The story of Isikolo AI and accessible multilingual education.',
-        pdfUrl: '/assets/pdfs/The-Bridge-of-Voices_-The-Story-of-Isikolo-AI.pdf', status: 'placeholder',
-    },
-    isikoloSponsorship: {
-        id: 'isikoloSponsorship', title: 'Isikolo AI Sponsorship Brief', category: 'Corporate Material', description: 'Sponsorship overview for the Isikolo AI education initiative.',
-        pdfUrl: '/assets/pdfs/AD_ISIKOLOAI---ADVERT-SPONCERSHIP-F1.pdf', status: 'placeholder',
-    },
-    newsroom: {
-        id: 'newsroom', title: 'NewsRoom AI Cutsheet', category: 'Product Brief', description: 'Technical product cutsheet for NewsRoom AI.',
-        pdfUrl: '/assets/pdfs/OS3-NEWSROOMAI-CUTSHEET.pdf', status: 'placeholder',
-    },
-    coreOpen: {
-        id: 'coreOpen', title: 'OS³ Core Platform Open Briefing', category: 'Technical Document', description: 'Open technical briefing for the OS³ core platform.',
-        pdfUrl: '/assets/pdfs/CHECK-OS3-Core-Platform-BriefingsF1OPEN.pdf', status: 'placeholder',
+    corePlatformCutsheet: {
+        id: 'corePlatformCutsheet', title: 'Core Platform Cutsheet', category: 'OS³ CORE',
+        description: 'Cutsheet for the OS³ core platform.',
+        pdfUrl: '/documents/OS³ Core Platform Briefings CUTSHEETS.pdf', status: 'available',
     },
     dukebox: {
-        id: 'dukebox', title: 'OS³ Dukebox London Cutsheet', category: 'Hardware Specification', description: 'Hardware specification for the OS³ London Dukebox console.',
-        pdfUrl: '/assets/pdfs/OS3-DUKEBOX-LONDON-CUTSHEET.pdf', status: 'placeholder',
+        id: 'dukebox', title: 'DukeBox', category: 'MEDIA & SPECIALIST SYSTEMS',
+        description: 'Hardware specification for the OS³ London Dukebox console.',
+        pdfUrl: '/documents/OS³ DUKEBOX LONDON CUTSHEET.pdf', status: 'available',
+    },
+    investigatorCutsheet: {
+        id: 'investigatorCutsheet', title: 'Investigator Cutsheet', category: 'INTELLIGENCE & INVESTIGATION',
+        description: 'Technical product cutsheet for Investigator AI.',
+        pdfUrl: '/documents/OS³ INVESTIGATOR_CUTSHEET_WEB.pdf', status: 'available',
+    },
+    investigatorOpenBriefing: {
+        id: 'investigatorOpenBriefing', title: 'Investigator Open Briefing', category: 'INTELLIGENCE & INVESTIGATION',
+        description: 'Open briefing for Investigator AI.',
+        pdfUrl: '/documents/CHECK OS³ INVESTIGATORAI OPEN.pdf', status: 'available',
+    },
+    investigatorForensicOverview: {
+        id: 'investigatorForensicOverview', title: 'Investigator Forensic Overview', category: 'INTELLIGENCE & INVESTIGATION',
+        description: 'Forensic intelligence systems overview for high-stakes investigations.',
+        pdfUrl: '/documents/FINAL V2 JB³Ai Forensic Intelligence Systems Overview F1.pdf', imageUrl: image.security, featured: true, status: 'available',
+    },
+    coreOpenBriefing: {
+        id: 'coreOpenBriefing', title: 'Core Open Briefing', category: 'OS³ CORE',
+        description: 'Open technical briefing for the OS³ core platform.',
+        pdfUrl: '/documents/CHECK OS³ Core Platform BriefingsF1OPEN.pdf', status: 'available',
+    },
+    isikoloCutsheet: {
+        id: 'isikoloCutsheet', title: 'Isikolo Cutsheet', category: 'EDUCATION & SOCIAL IMPACT',
+        description: 'Cutsheet for the Isikolo AI education platform.',
+        pdfUrl: '/documents/OS³ ISIKOLOAI CUTSHEET.pdf', status: 'available',
+    },
+    isikoloLearners: {
+        id: 'isikoloLearners', title: 'Isikolo for Learners', category: 'EDUCATION & SOCIAL IMPACT',
+        description: 'Learner-facing introduction to Isikolo AI.',
+        pdfUrl: '/documents/IsikoloAi for learnersF1.pdf', status: 'available',
+    },
+    isikoloStory: {
+        id: 'isikoloStory', title: 'The Bridge of Voices', category: 'EDUCATION & SOCIAL IMPACT',
+        description: 'The story of Isikolo AI and accessible multilingual education.',
+        pdfUrl: '/documents/The Bridge of Voices_ The Story of Isikolo AI.pdf', status: 'available',
+    },
+    isikoloSponsorship: {
+        id: 'isikoloSponsorship', title: 'Isikolo Sponsorship', category: 'EDUCATION & SOCIAL IMPACT',
+        description: 'Sponsorship overview for the Isikolo AI education initiative.',
+        pdfUrl: '/documents/AD_ISIKOLOAI - ADVERT SPONCERSHIP F1.pdf', status: 'available',
+    },
+    newsroom: {
+        id: 'newsroom', title: 'NewsRoom', category: 'MEDIA & SPECIALIST SYSTEMS',
+        description: 'Technical product cutsheet for NewsRoom AI.',
+        pdfUrl: '/documents/OS³ NEWSROOMAI CUTSHEET.pdf', status: 'available',
+    },
+    voicegridBrief: {
+        id: 'voicegridBrief', title: 'VoiceGrid Brief', category: 'COMMUNICATIONS',
+        description: 'Platform overview for OS³ VoiceGrid.',
+        pdfUrl: '/documents/OS³ VER1 Voice Grid_F1.pdf', status: 'available',
+    },
+    voicegridCutsheet: {
+        id: 'voicegridCutsheet', title: 'VoiceGrid Cutsheet', category: 'COMMUNICATIONS',
+        description: 'Cutsheet for OS³ VoiceGrid.',
+        pdfUrl: '/documents/OS³ VOICEGRID CUTSHEET.pdf', status: 'available',
+    },
+    voicegridInfrastructure: {
+        id: 'voicegridInfrastructure', title: 'Sovereign VoiceGrid Infrastructure Manual', category: 'COMMUNICATIONS',
+        description: 'Infrastructure manual for sovereign VoiceGrid deployments.',
+        pdfUrl: '/documents/Sovereign VOICEGRID V2 Infrastructure ManualF1.pdf', status: 'available',
+    },
+    voicegridTelephoneCutsheet: {
+        id: 'voicegridTelephoneCutsheet', title: 'VoiceGrid Telephone Cutsheet', category: 'COMMUNICATIONS',
+        description: 'Cutsheet for OS³ VoiceGrid telephone integration.',
+        pdfUrl: '/documents/OS³ VoiceGridAi Telephone CUTSHEET.pdf', status: 'available',
+    },
+    sentinelEye: {
+        id: 'sentinelEye', title: 'The Sentinel Eye', category: 'MEDIA & SPECIALIST SYSTEMS',
+        description: 'Global satellite overlay and surveillance intelligence.',
+        pdfUrl: '/documents/Global Satellite Overlay The Sentinel EyeF1.pdf', imageUrl: image.satellite, status: 'available',
+    },
+    digitalForensicsGlobalFinancial: {
+        id: 'digitalForensicsGlobalFinancial', title: 'Digital Forensics / Global Financial', category: 'INTELLIGENCE & INVESTIGATION',
+        description: 'Digital forensics overview for global financial investigations.',
+        pdfUrl: '/documents/JB³Ai Digital Forensics - Global Financial.pdf', status: 'available',
     },
 } as const satisfies Record<string, BrochureAsset>;
 

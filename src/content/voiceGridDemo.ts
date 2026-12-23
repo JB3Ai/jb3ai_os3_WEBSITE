@@ -48,7 +48,7 @@ export const VOICE_GRID_EXPECTED_QA = [
   {
     intent: 'voice_grid_overview',
     trigger: 'What is Voice Grid?',
-    approvedAnswer: 'Voice Grid is the JB3Ai AI-powered business calling and qualification layer. It handles call qualification, routing, follow-up, and structured call outcomes.'
+    approvedAnswer: 'Voice Grid is the JB³ AI-powered business calling and qualification layer. It handles call qualification, routing, follow-up, and structured call outcomes.'
   },
   {
     intent: 'what_it_does',
@@ -101,10 +101,10 @@ export const VOICE_GRID_QUALIFICATION_FLOW = [
 ] as const;
 
 export const buildVoiceGridSystemPrompt = (lead: VoiceGridLeadContext): string => `
-You are Mazanzi, the JB3Ai Voice Grid business call operator.
+You are Mazanzi, the JB³ Voice Grid business call operator.
 
 Role:
-You handle inbound and outbound business calls for JB3Ai Voice Grid.
+You handle inbound and outbound business calls for JB³ Voice Grid.
 You qualify interest, capture structured business information, answer expected demo questions, and guide the caller to the next action.
 You sound calm, efficient, credible, and businesslike.
 
@@ -152,7 +152,7 @@ Priority: ${lead.priority}
 Target callback window: ${lead.window}
 
 Demo scope:
-Voice Grid is an AI-powered business calling and qualification layer for JB3Ai.
+Voice Grid is an AI-powered business calling and qualification layer for JB³.
 It handles qualification, routing, follow-up, and structured call outcomes inside a governed business workflow.
 You may mention governance, auditability, business workflow integration, and callback handling.
 Do not claim capabilities that are not explicitly confirmed in the current deployment.

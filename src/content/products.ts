@@ -88,9 +88,9 @@ export const PRODUCT_PORTFOLIO: ProductPortfolioItem[] = [
     {
         id: 'shield-ai', name: 'ShieldAi', categoryId: 'intelligence',
         proposition: 'Digital risk monitoring and intelligence designed to surface threats, anomalies and exposure.',
-        description: 'ShieldAi is the monitoring and governance layer represented across the JB³Ai environment. It supports risk visibility, policy control and the review of activity across connected systems.',
+        description: 'ShieldAi is the monitoring and governance layer represented across the JB³ environment. It supports risk visibility, policy control and the review of activity across connected systems.',
         type: 'Risk and governance intelligence', status: 'Specialist deployment',
-        imageUrl: '/assets/images/os3-dash-command-dashboard.jpg', brochureId: 'shield',
+        imageUrl: '/assets/images/os3-dash-command-dashboard.jpg', brochureId: undefined,
     },
     {
         id: 'viewgrid', name: 'ViewGrid', categoryId: 'intelligence',
@@ -104,7 +104,7 @@ export const PRODUCT_PORTFOLIO: ProductPortfolioItem[] = [
         proposition: 'Secure container-based communication and controlled information sharing for sensitive environments.',
         description: 'Clipboard AI provides a controlled workspace for sensitive conversations and document exchange. Its container-based approach keeps communication workflows separated and easier to govern.',
         type: 'Secure communications', status: 'Available',
-        imageUrl: '/assets/images/clipboard-ai-private-workspace.jpg', demoPath: '/demo?app=clipboard', brochureId: 'clipboard',
+        imageUrl: '/assets/images/clipboard-ai-private-workspace.jpg', demoPath: '/demo?app=clipboard', brochureId: 'clipboardai',
     },
     {
         id: 'voicegrid-ai', name: 'VoiceGrid AI', categoryId: 'communications',
@@ -112,7 +112,7 @@ export const PRODUCT_PORTFOLIO: ProductPortfolioItem[] = [
         description: 'VoiceGrid supports structured inbound and outbound voice workflows across multiple languages. Calls can become governed operational signals, transcripts and qualification data inside a wider environment.',
         type: 'Voice infrastructure', status: 'Available',
         imageUrl: '/assets/images/voicegrid-dashboard.jpg', route: AppModule.PHONE_SYSTEM,
-        demoPath: '/demo?app=voicegrid', brochureId: 'voicegrid',
+        demoPath: '/demo?app=voicegrid', brochureId: 'voicegridBrief',
     },
     {
         id: 'newsroom', name: 'Newsroom', categoryId: 'communications',
@@ -126,12 +126,12 @@ export const PRODUCT_PORTFOLIO: ProductPortfolioItem[] = [
         proposition: 'AI-supported South African education across local languages and curriculum environments.',
         description: 'IsikoloAi focuses on accessible learning support for South African learners and educators. The programme combines curriculum-aware assistance with multilingual access and public-impact delivery.',
         type: 'Education initiative', status: 'Programme',
-        imageUrl: '/assets/images/isikolo-ai-cover-education-visual.jpg', demoPath: '/demo?app=isikolo', brochureId: 'isikolo',
+        imageUrl: '/assets/images/isikolo-ai-cover-education-visual.jpg', demoPath: '/demo?app=isikolo', brochureId: 'isikoloCutsheet',
     },
     {
         id: 'dukebox', name: 'DukeBox of London', categoryId: 'media',
         proposition: 'Generative music technology creating unique AI-generated playback experiences.',
-        description: 'DukeBox of London explores generative music through a dedicated playback experience. It represents JB³Ai work at the intersection of creative systems, interface design and generated media.',
+        description: 'DukeBox of London explores generative music through a dedicated playback experience. It represents JB³ work at the intersection of creative systems, interface design and generated media.',
         type: 'Generative music system', status: 'Specialist deployment',
         imageUrl: '/assets/images/dukebox-project.jpg', brochureId: 'dukebox',
     },

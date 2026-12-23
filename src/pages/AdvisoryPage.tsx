@@ -52,7 +52,7 @@ export const AdvisoryPage: React.FC<AdvisoryPageProps> = ({ onNavigate }) => {
                                 >
                                     Book Expert Advisor
                                 </motion.button>
-                                <BrochureButton k="consulting" />
+                                <BrochureButton k="consultingAccelerator" />
                             </div>
                         </FadeIn>
                     </div>
@@ -83,7 +83,7 @@ export const AdvisoryPage: React.FC<AdvisoryPageProps> = ({ onNavigate }) => {
                                 Implementations are supported by advisory oversight for adoption, clarity, and long-term operational integrity.
                             </p>
                             <p className="text-sm text-gray-400 uppercase tracking-[0.15em] leading-relaxed font-bold">
-                                For organizations requiring deeper involvement, JB³Ai provides ongoing advisory, optimization, and acceleration services. The system evolves alongside the organization, rather than becoming static or misaligned over time.
+                                For organizations requiring deeper involvement, JB³ provides ongoing advisory, optimization, and acceleration services. The system evolves alongside the organization, rather than becoming static or misaligned over time.
                             </p>
                             <p className="text-sm text-gray-500 uppercase tracking-[0.15em] leading-relaxed italic border-l border-gray-900 pl-8">
                                 No two engagements are identical. OS³ is flexible by design, but never deployed without structure.
@@ -100,7 +100,7 @@ export const AdvisoryPage: React.FC<AdvisoryPageProps> = ({ onNavigate }) => {
                                 Organizations That Require <br /> <span className="text-gray-500">Control, Not Experiments</span>
                             </h3>
                             <p className="text-lg text-gray-400 font-light leading-relaxed uppercase tracking-tight">
-                                JB³Ai Advisory serves leaders and organizations operating in complex, high-trust, or high-risk environments.
+                                JB³ Advisory serves leaders and organizations operating in complex, high-trust, or high-risk environments.
                             </p>
                             <p className="text-base text-gray-400 font-light leading-relaxed uppercase tracking-tight">
                                 We work with CEOs, founders, business owners, executives, operators, IT and security leaders, legal professionals, and advisory teams.
@@ -146,7 +146,7 @@ export const AdvisoryPage: React.FC<AdvisoryPageProps> = ({ onNavigate }) => {
                             >
                                 Book Expert Advisor
                             </motion.button>
-                            <BrochureButton k="consulting" />
+                            <BrochureButton k="consultingAccelerator" />
                         </div>
                         <p className="text-[9px] text-gray-700 uppercase tracking-[0.4em] font-mono leading-relaxed">
                             Sandboxed demonstrations. Advisory-led access.

@@ -18,7 +18,7 @@ const connections = [
 ];
 
 const capabilities = [
-    'One access point for JB³Ai applications and services',
+    'One access point for JB³ applications and services',
     'Connected workflows across teams, information and specialist tools',
     'Role-based permissions and traceable activity',
     'Clear separation between testing and live operations',
@@ -42,8 +42,8 @@ export const OS3DashInfoPage: React.FC<OS3DashInfoPageProps> = ({ onNavigate }) 
 
                 <div className="grid gap-10 lg:grid-cols-[1.25fr_0.75fr] lg:gap-20">
                     <FadeIn className="space-y-6 text-base leading-relaxed text-gray-300 md:text-lg">
-                        <p>OS³ Dash is the managed operating environment behind JB³Ai.</p>
-                        <p>It connects AI, data, workflows, specialist applications and human decision-making inside one structured environment — giving a business visibility over what its systems are doing, how information moves, and where people remain in control.</p>
+                        <p>OS³ Dash is the managed operating environment behind JB³.</p>
+                        <p>It connects AI, data, workflows, specialist applications and human decision-making inside one structured environment, giving a business visibility over what its systems are doing, how information moves, and where people remain in control.</p>
                     </FadeIn>
                     <FadeIn className="flex items-end">
                         <div className="border-l border-cyan-500/50 pl-6">
@@ -72,18 +72,18 @@ export const OS3DashInfoPage: React.FC<OS3DashInfoPageProps> = ({ onNavigate }) 
             </section>
 
             <section className="space-y-12">
-                <SectionHeader num="02" title="THE JB³AI MODEL" />
+                <SectionHeader num="02" title="THE JB³ MODEL" />
                 <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
                     <FadeIn className="space-y-6 text-base leading-relaxed text-gray-300 md:text-lg">
                         <p className="text-xl text-white">But technology is only one part of the model.</p>
-                        <p>JB³Ai combines OS³ with hands-on business advisory. We first understand how the organisation actually works — its people, processes, risks, bottlenecks and objectives — and then configure the technology around those realities.</p>
+                        <p>JB³ combines OS³ with hands-on business advisory. We first understand how the organisation actually works: its people, processes, risks, bottlenecks and objectives. We then configure the technology around those realities.</p>
                     </FadeIn>
                     <FadeIn className="relative min-h-80 overflow-hidden border border-white/10 bg-slate-950">
                         <img src="/media/dividers/section-divider-dark-v2.jpg" alt="Layered OS³ architecture illustrating connected business workflows" loading="lazy" className="absolute inset-0 h-full w-full object-cover opacity-50" />
                         <div className="absolute inset-0 bg-gradient-to-r from-black/90 via-black/40 to-cyan-950/30" />
                         <div className="relative flex min-h-80 flex-col justify-end p-8 md:p-12">
                             <p className="text-[10px] uppercase tracking-[0.3em] text-cyan-400">The combined model</p>
-                            <p className="mt-4 max-w-xl text-2xl font-light leading-tight text-white md:text-3xl">OS³ Dash + JB³Ai Advisory = a system designed around the business, not a business forced to adapt to software.</p>
+                            <p className="mt-4 max-w-xl text-2xl font-light leading-tight text-white md:text-3xl">OS³ Dash + JB³ Advisory = a system designed around the business, not a business forced to adapt to software.</p>
                         </div>
                     </FadeIn>
                 </div>
@@ -137,7 +137,7 @@ export const OS3DashInfoPage: React.FC<OS3DashInfoPageProps> = ({ onNavigate }) 
                 <FadeIn className="grid gap-8 border border-white/10 bg-gradient-to-br from-cyan-950/20 to-black p-8 md:grid-cols-[1fr_auto] md:items-end md:p-12">
                     <div className="space-y-4">
                         <p className="text-2xl font-light text-white md:text-4xl">See the environment. Then discuss what it should solve for your business.</p>
-                        <p className="max-w-2xl">Explore the OS³ demo or speak with JB³Ai about your people, processes and priorities.</p>
+                        <p className="max-w-2xl">Explore the OS³ demo or speak with JB³ about your people, processes and priorities.</p>
                         <div className="pt-2"><BrochureButton k="os3dash" /></div>
                     </div>
                     <div className="flex flex-col gap-4 sm:flex-row md:flex-col">

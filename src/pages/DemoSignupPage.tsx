@@ -68,9 +68,9 @@ export const DemoSignupPage: React.FC<DemoSignupPageProps> = ({ destination, onB
       };
 
       openDirectEmailDraft({
-        subject: `JB3Ai Demo Access Request - ${destinationLabel}`,
+        subject: `JB³ Demo Access Request - ${destinationLabel}`,
         lines: [
-          'New JB3Ai demo access request.',
+          'New JB³ demo access request.',
           '',
           `Destination: ${destinationLabel}`,
           `Requested Path: ${destinationPath}`,
@@ -114,7 +114,7 @@ export const DemoSignupPage: React.FC<DemoSignupPageProps> = ({ destination, onB
             <FadeIn>
               <p className="text-[11px] md:text-xs text-gray-400 uppercase tracking-[0.18em] leading-relaxed max-w-3xl">
                 Submit your contact details to register for guided access. This request does not create an instant
-                self-service login. JB3Ai provisions Clipboard and demo accounts manually before full workspace access
+                self-service login. JB³ provisions Clipboard and demo accounts manually before full workspace access
                 is activated.
               </p>
             </FadeIn>
@@ -134,7 +134,7 @@ export const DemoSignupPage: React.FC<DemoSignupPageProps> = ({ destination, onB
               <div className="text-sm text-white font-semibold uppercase tracking-[0.18em]">Manual Account Review</div>
               <p className="text-[10px] text-gray-500 uppercase tracking-[0.15em] leading-relaxed">
                 A direct email draft to hi@jb3ai.com will open at submit. Clipboard credentials are issued
-                by JB3Ai after review, so the destination workspace may remain restricted until activation.
+                by JB³ after review, so the destination workspace may remain restricted until activation.
               </p>
             </FadeIn>
           </div>
@@ -146,7 +146,7 @@ export const DemoSignupPage: React.FC<DemoSignupPageProps> = ({ destination, onB
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               {[
                 'Review the demo access briefing and submit your registration details.',
-                'JB3Ai validates the request and provisions the correct workspace permissions.',
+                'JB³ validates the request and provisions the correct workspace permissions.',
                 `Continue to ${destinationPath} and wait for account activation if sign-in is not yet available.`,
               ].map((step, index) => (
                 <div key={step} className="border border-gray-900 bg-black/30 p-5 space-y-3">
@@ -239,7 +239,7 @@ export const DemoSignupPage: React.FC<DemoSignupPageProps> = ({ destination, onB
                   className={`mt-1 w-4 h-4 bg-black border ${errors.consent ? 'border-red-500/50' : 'border-gray-800'} rounded checked:bg-cyan-500 transition-all appearance-none border checked:border-transparent cursor-pointer`}
                 />
                 <span className="text-[9px] text-gray-500 leading-relaxed group-hover:text-gray-400 transition-colors uppercase tracking-widest font-mono">
-                  I consent to JB3Ai capturing these details for demo qualification, account provisioning review, and
+                  I consent to JB³ capturing these details for demo qualification, account provisioning review, and
                   controlled follow-up.
                 </span>
               </label>
@@ -273,7 +273,7 @@ export const DemoSignupPage: React.FC<DemoSignupPageProps> = ({ destination, onB
             </div>
             <p className="text-[10px] text-gray-600 uppercase tracking-[0.14em] leading-relaxed">
               If you reach the destination workspace before your account is activated, sign-in may remain unavailable.
-              JB3Ai completes Clipboard access creation separately from this request form.
+              JB³ completes Clipboard access creation separately from this request form.
             </p>
           </div>
         </section>

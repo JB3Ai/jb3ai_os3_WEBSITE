@@ -17,14 +17,14 @@ export const AppsListPage: React.FC<AppsListPageProps> = ({ onNavigate }) => (
             <header className="mx-auto max-w-4xl space-y-6 text-center">
                 <FadeIn>
                     <p className="mb-4 text-[10px] font-bold uppercase tracking-[0.38em] text-amber-300/80">Technology Portfolio</p>
-                    <h1 className="text-3xl font-bold uppercase tracking-tighter text-white md:text-5xl">JB³AI Products</h1>
+                    <h1 className="text-3xl font-bold uppercase tracking-tighter text-white md:text-5xl">JB³ Products</h1>
                 </FadeIn>
                 <FadeIn className="space-y-4">
                     <p className="text-sm leading-7 text-slate-300 md:text-base">
-                        The wider JB³Ai technology portfolio — specialist applications, intelligence systems, communication platforms and purpose-built AI products developed around real operational needs.
+                        The wider JB³ technology portfolio: specialist applications, intelligence systems, communication platforms and purpose-built AI products developed around real operational needs.
                     </p>
                     <p className="mx-auto max-w-3xl text-xs leading-6 text-slate-500 md:text-sm">
-                        Some products operate directly within OS³, while others can be deployed independently, integrated into client environments, or connected into the wider JB³Ai operating architecture.
+                        Some products operate directly within OS³, while others can be deployed independently, integrated into client environments, or connected into the wider JB³ operating architecture.
                     </p>
                 </FadeIn>
             </header>
@@ -48,7 +48,7 @@ export const AppsListPage: React.FC<AppsListPageProps> = ({ onNavigate }) => (
                         <p className="text-[10px] font-bold uppercase tracking-[0.34em] text-amber-300/80">Custom Systems</p>
                         <h2 className="text-2xl font-semibold uppercase tracking-tight text-white md:text-3xl">Built Around the Requirement</h2>
                         <p className="text-sm leading-7 text-slate-400 md:text-base">
-                            JB³Ai products can operate independently, connect into OS³, or form part of a custom client environment. Where an off-the-shelf product is not the right answer, JB³Ai combines advisory, system design and development to build around the operational requirement.
+                            JB³ products can operate independently, connect into OS³, or form part of a custom client environment. Where an off-the-shelf product is not the right answer, JB³ combines advisory, system design and development to build around the operational requirement.
                         </p>
                     </div>
                     <button

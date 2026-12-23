@@ -64,7 +64,7 @@ export const MarketingLayout: React.FC<MarketingLayoutProps> = ({
               <div className="w-5 h-5 border border-[#66FF66] flex items-center justify-center transition-transform group-hover:rotate-45">
                 <div className="w-1.5 h-1.5 bg-[#66FF66]"></div>
               </div>
-              <span className="text-xs font-bold tracking-[0.3em] text-white/60 group-hover:text-white uppercase transition-colors">JB³Ai</span>
+              <span className="text-xs font-bold tracking-[0.3em] text-white/60 group-hover:text-white uppercase transition-colors">JB³</span>
             </h1>
             <nav className="hidden lg:flex items-center gap-8 text-[14px] font-medium tracking-[0.12em] text-white/78">
               <button

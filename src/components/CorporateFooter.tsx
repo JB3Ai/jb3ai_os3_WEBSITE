@@ -11,7 +11,7 @@ export const CorporateFooter: React.FC<CorporateFooterProps> = ({ onNavigate }) 
     <footer className="bg-[#080A0E] text-slate-300 border-t border-slate-800/80 font-sans">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex flex-col md:flex-row items-center justify-between gap-6 text-xs text-slate-500">
         <div className="flex items-center gap-3">
-          <span className="font-bold text-white tracking-wider">JB³Ai</span>
+          <span className="font-bold text-white tracking-wider">JB³</span>
           <span>|</span>
           <span>OS³ Managed AI Operating System</span>
         </div>
@@ -25,9 +25,9 @@ export const CorporateFooter: React.FC<CorporateFooterProps> = ({ onNavigate }) 
         </nav>
 
         <p className="text-[11px]">
-          © {new Date().getFullYear()} JB3Ai. All rights reserved.
+          © {new Date().getFullYear()} JB³. All rights reserved.
           <br />
-          <span className="font-mono text-slate-600 uppercase tracking-wider">JB³AI | BUILD {import.meta.env.BUILD_COMMIT}</span>
+          <span className="font-mono text-slate-600 uppercase tracking-wider">JB³ | BUILD {import.meta.env.BUILD_COMMIT}</span>
         </p>
       </div>
     </footer>

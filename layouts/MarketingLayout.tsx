@@ -65,7 +65,7 @@ export const MarketingLayout: React.FC<MarketingLayoutProps> = ({
               <div className="w-5 h-5 border border-[#66FF66] flex items-center justify-center transition-transform group-hover:rotate-45">
                 <div className="w-1.5 h-1.5 bg-[#66FF66]"></div>
               </div>
-              <span className="text-xs font-bold tracking-[0.3em] text-white/60 group-hover:text-white uppercase transition-colors">JB³Ai</span>
+              <span className="text-xs font-bold tracking-[0.3em] text-white/60 group-hover:text-white uppercase transition-colors">JB³</span>
             </h1>
             <nav className="hidden lg:flex items-center gap-8 text-[14px] font-medium tracking-[0.12em] text-white/78">
               <button
@@ -174,10 +174,10 @@ export const MarketingLayout: React.FC<MarketingLayoutProps> = ({
           <div className="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-start gap-16">
             <div className="space-y-8">
               <div className="flex items-center gap-3">
-                <img src="/media/ui/jb3ai-mark.svg" alt="JB³Ai" className="h-[18px] w-auto" />
-                <h5 className="text-white text-xs font-bold tracking-[0.3em] uppercase">JB³Ai Corporation</h5>
+                <img src="/media/ui/jb3ai-mark.svg" alt="JB³" className="h-[18px] w-auto" />
+                <h5 className="text-white text-xs font-bold tracking-[0.3em] uppercase">JB³ Corporation</h5>
               </div>
-              <p className="text-[10px] text-gray-600 max-w-sm leading-relaxed uppercase tracking-[0.2em]">JB³Ai builds governed intelligence systems for organizations operating at scale, complexity, and risk. We unify AI, operations, security, and decision-making into controlled, auditable environments.</p>
+              <p className="text-[10px] text-gray-600 max-w-sm leading-relaxed uppercase tracking-[0.2em]">JB³ builds governed intelligence systems for organizations operating at scale, complexity, and risk. We unify AI, operations, security, and decision-making into controlled, auditable environments.</p>
               <div className="pt-4">
                 <button
                   onClick={() => navigate(AppModule.CONSULTING)}
@@ -233,7 +233,7 @@ export const MarketingLayout: React.FC<MarketingLayoutProps> = ({
               All demonstrations use sandboxed data. Deployments are governed, auditable, and subject to NDA. No client, institutional, or sensitive data is exposed in public environments.
             </div>
             <div className="hidden md:flex items-center gap-12 text-[10px] text-gray-700 font-mono uppercase tracking-[0.2em]">
-              <span>&copy; {new Date().getFullYear()} JB³Ai Corporation</span>
+              <span>&copy; {new Date().getFullYear()} JB³ Corporation</span>
               <span>S-L MODES ENABLED</span>
             </div>
           </div>

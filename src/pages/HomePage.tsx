@@ -91,26 +91,26 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                 <div className="hero-fg hero-content relative z-10 pointer-events-auto">
                     <FadeIn className="space-y-8 md:space-y-10">
                         <div className="inline-flex items-center px-4 py-2 bg-slate-900/50 border border-slate-800 rounded-full text-xs font-bold text-slate-300 uppercase tracking-[0.3em] mb-2">
-                            JB³AI / BUSINESS INTELLIGENCE + SYSTEMS
+                            JB³ / BUSINESS INTELLIGENCE + SYSTEMS
                         </div>
                         <motion.h1
                             initial={{ opacity: 0, scale: 0.9 }}
                             animate={{ opacity: 1, scale: 1 }}
                             transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
-                            className="hero-title text-jb3-light text-4xl md:text-5xl font-bold tracking-tighter leading-[0.95] max-w-4xl mx-auto drop-shadow-2xl"
+                            className="hero-title text-jb3-light text-4xl md:text-5xl font-semibold tracking-tighter leading-[0.9] max-w-4xl mx-auto drop-shadow-2xl"
                         >
                             Technology alone doesn't transform a business.
                             <span className="block">The right system does.</span>
                         </motion.h1>
                         <p className="hero-subtitle text-jb3-coolgray text-base md:text-lg max-w-3xl mx-auto font-light leading-relaxed drop-shadow-lg">
-                            JB³Ai combines strategic advisory, business analysis and OS³, our managed AI operating environment, to help organisations understand what they need, build the right systems and operate them intelligently.
+                            JB³ combines strategic advisory, business analysis and OS³, our managed AI operating environment, to help organisations understand what they need, build the right systems and operate them intelligently.
                         </p>
-                        <div className="space-y-4 text-gray-300 text-sm md:text-base max-w-3xl mx-auto leading-7">
+                        <div className="hidden sm:block space-y-4 text-gray-300 text-sm md:text-base max-w-3xl mx-auto leading-7">
                             <p>
-                                We start with the business, not the software. We identify the bottlenecks, risks, repetitive work and opportunities, then design the right combination of AI, automation, intelligence tools and human oversight around the organisation.
+                                We start with the business, not the software. We identify bottlenecks, risks, repetitive work and opportunities, then design the right combination of AI, automation and human oversight around the organisation.
                             </p>
                             <p>
-                                From a single specialised application to a connected operating environment, JB³Ai brings advisory, technology and execution into one practical system.
+                                From a single specialised application to a connected operating environment, JB³ brings advisory, technology and execution into one practical system.
                             </p>
                         </div>
                         <div className="flex flex-wrap justify-center gap-6 items-center pt-6 md:pt-8">
@@ -403,7 +403,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                                 {[
                                     'Deploy OS³ Dash as a core operating platform',
                                     'Add specialised AI and automation modules',
-                                    'Engage JB³Ai for system architecture and governance design',
+                                    'Engage JB³ for system architecture and governance design',
                                     'Book advisory sessions for strategy, compliance, or deployment',
                                     'Participate in accelerator programs to build custom internal systems'
                                 ].map((item, idx) => (
@@ -462,7 +462,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                             </FadeIn>
                             <FadeIn>
                                 <p className="text-xs md:text-sm text-gray-400 uppercase tracking-[0.15em] leading-relaxed font-medium">
-                                    JB³Ai is both a platform provider and a strategic partner. <br /> Organisations can:
+                                    JB³ is both a platform provider and a strategic partner. <br /> Organisations can:
                                 </p>
                             </FadeIn>
                         </div>

@@ -2,7 +2,7 @@
   "name": "jb3ai-os3",
   "version": "2.0.0",
   "private": true,
-  "description": "JB³Ai OS³ Dash — Managed Operating Environment for Professional Teams",
+  "description": "JB³Ai OS³ Dash: Managed Operating Environment for Professional Teams",
   "scripts": {
     "dev": "vite",
     "build": "tsc && vite build",

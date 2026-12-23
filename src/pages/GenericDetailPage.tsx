@@ -101,9 +101,9 @@ export const GenericDetailPage: React.FC<GenericDetailPageProps> = ({ module, on
                         <div className="pt-8">
                             {(() => {
                                 let bKey: BrochureKey | undefined;
-                                if (module === AppModule.INVESTIGATOR_AI) bKey = 'investigator';
-                                if (module === AppModule.PHONE_SYSTEM) bKey = 'voicegrid';
-                                if (module === AppModule.ACCELERATOR || module === AppModule.CONSULTING) bKey = 'consulting';
+if (module === AppModule.INVESTIGATOR_AI) bKey = 'investigatorForensicOverview';
+    if (module === AppModule.PHONE_SYSTEM) bKey = 'voicegridBrief';
+    if (module === AppModule.ACCELERATOR || module === AppModule.CONSULTING) bKey = 'consultingAccelerator';
                                 return bKey ? <BrochureButton k={bKey} /> : null;
                             })()}
                         </div>
@@ -159,10 +159,10 @@ export const GenericDetailPage: React.FC<GenericDetailPageProps> = ({ module, on
 
                             {(() => {
                                 let bKey: BrochureKey | undefined;
-                                if (module === AppModule.SHIELD_AI) bKey = 'shield';
-                                if (module === AppModule.INVESTIGATOR_AI) bKey = 'investigator';
-                                if (module === AppModule.PHONE_SYSTEM) bKey = 'voicegrid';
-                                if (module === AppModule.ACCELERATOR || module === AppModule.CONSULTING) bKey = 'consulting';
+if (module === AppModule.SHIELD_AI) bKey = undefined;
+    if (module === AppModule.INVESTIGATOR_AI) bKey = 'investigatorForensicOverview';
+    if (module === AppModule.PHONE_SYSTEM) bKey = 'voicegridBrief';
+    if (module === AppModule.ACCELERATOR || module === AppModule.CONSULTING) bKey = 'consultingAccelerator';
                                 return bKey ? <BrochureButton k={bKey} /> : null;
                             })()}
                         </div>
