@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Activity, ClipboardList, Languages, Mic, MicOff, PhoneCall, PhoneOff, ShieldCheck, Timer } from 'lucide-react';
-import { LiveServerMessage, Modality } from '@google/genai';
-import { getGenAiInstance } from '../../services/gemini';
+import type { LiveServerMessage, Modality } from '@google/genai';
+import { AI_SERVICE_UNAVAILABLE_MESSAGE, getGenAiInstance, isAiServiceConfigured } from '../../services/gemini';
 import { createPcmBlob, decode, decodeAudioData } from '../../services/audioUtils';
 import { buildVoiceGridSystemPrompt, VoiceGridLeadContext } from '../../content/voiceGridDemo';
 
@@ -18,7 +18,7 @@ interface VoiceGridProps {
     interestType?: string;
     preferredLanguage?: string;
     country?: string;
-    lead_type?: 'demo' | 'callback';
+    lead_type?: 'demo' | 'callback' | 'os3grid_access' | 'clipboard_access';
   } | null;
 }
 
@@ -191,6 +191,11 @@ export const VoiceGrid: React.FC<VoiceGridProps> = ({ leadData }) => {
   };
 
   const connect = async () => {
+    if (!isAiServiceConfigured()) {
+      addLog(AI_SERVICE_UNAVAILABLE_MESSAGE);
+      return;
+    }
+
     if (isConnectedRef.current) return;
 
     initAudio();
@@ -292,7 +297,7 @@ export const VoiceGrid: React.FC<VoiceGridProps> = ({ leadData }) => {
         }
       },
       config: {
-        responseModalities: [Modality.AUDIO],
+        responseModalities: ['AUDIO' as Modality],
         speechConfig: {
           voiceConfig: { prebuiltVoiceConfig: { voiceName: 'Kore' } }
         },
@@ -415,6 +420,11 @@ export const VoiceGrid: React.FC<VoiceGridProps> = ({ leadData }) => {
               <p className="max-w-2xl text-[11px] text-gray-400 uppercase tracking-[0.18em] leading-relaxed">
                 Voice Grid is currently running in browser-audio mode. This demo shows the operator console and AI conversation layer before PSTN or Azure telephony routing is connected.
               </p>
+              {!isAiServiceConfigured() && (
+                <p className="max-w-2xl text-xs text-amber-300" role="status">
+                  {AI_SERVICE_UNAVAILABLE_MESSAGE} No microphone audio is captured or transmitted.
+                </p>
+              )}
             </div>
           </div>
 
@@ -422,10 +432,11 @@ export const VoiceGrid: React.FC<VoiceGridProps> = ({ leadData }) => {
             <div className="flex items-center gap-3">
               <button
                 onClick={isConnected ? disconnect : connect}
+                disabled={!isConnected && !isAiServiceConfigured()}
                 className={`flex items-center gap-2 px-5 py-3 text-[10px] font-bold uppercase tracking-[0.25em] transition-colors ${isConnected ? 'bg-red-500/15 text-red-300 border border-red-500/30 hover:bg-red-500/25' : 'bg-white text-black hover:bg-cyan-300'}`}
               >
                 {isConnected ? <PhoneOff className="w-4 h-4" /> : <PhoneCall className="w-4 h-4" />}
-                {isConnected ? 'End Session' : 'Launch Session'}
+                {isConnected ? 'End Session' : isAiServiceConfigured() ? 'Launch Session' : 'Demonstration Only'}
               </button>
               <button
                 onClick={() => setIsMuted(prev => !prev)}

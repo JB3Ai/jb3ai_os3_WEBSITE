@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { generateVideo, waitForVideoOperation, checkApiKeySelection, openApiKeySelection } from '../../services/gemini';
+import { AI_SERVICE_UNAVAILABLE_MESSAGE, generateVideo, isAiServiceConfigured, waitForVideoOperation } from '../../services/gemini';
 import { Button } from '../ui/Button';
-import { Box, Play, Download, Lock, RefreshCw, Zap, ShieldCheck, Cpu, Terminal, Activity, Sliders } from 'lucide-react';
+import { Box, Play, Download, RefreshCw, Zap, ShieldCheck, Cpu, Terminal, Activity, Sliders } from 'lucide-react';
 import { VideoGenerationConfig } from '../../types';
 
 type Preset = 'Standard Monolith' | 'Data Flux' | 'Neural Pulse' | 'Forensic Void';
@@ -11,7 +11,6 @@ export const MotionLab: React.FC = () => {
   const [videoUrl, setVideoUrl] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [statusMessage, setStatusMessage] = useState('');
-  const [hasAccess, setHasAccess] = useState<boolean | null>(null);
   const [logs, setLogs] = useState<string[]>([]);
 
   // v2.0 Parameters
@@ -22,10 +21,6 @@ export const MotionLab: React.FC = () => {
   const logEndRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    checkApiKeySelection().then(setHasAccess);
-  }, []);
-
-  useEffect(() => {
     logEndRef.current?.scrollIntoView({ behavior: 'smooth' });
   }, [logs]);
 
@@ -33,19 +28,13 @@ export const MotionLab: React.FC = () => {
     setLogs(prev => [...prev.slice(-10), `[${new Date().toLocaleTimeString()}] ${msg}`]);
   };
 
-  const handleUnlock = async () => {
-    try {
-      addLog("Initializing secure handshake...");
-      await openApiKeySelection();
-      setHasAccess(true);
-      addLog("Handshake verified. Access granted.");
-    } catch (e) {
-      setError("Authorization failed.");
-      addLog("Error: Security clearance denied.");
-    }
-  };
-
   const handleGenerate = async () => {
+    if (!isAiServiceConfigured()) {
+      setError(AI_SERVICE_UNAVAILABLE_MESSAGE);
+      addLog(AI_SERVICE_UNAVAILABLE_MESSAGE);
+      return;
+    }
+
     setIsGenerating(true);
     setError(null);
     setVideoUrl(null);
@@ -91,35 +80,24 @@ export const MotionLab: React.FC = () => {
       } else {
         throw new Error("Render completed but no payload detected.");
       }
-    } catch (err: any) {
-      if (err.message && err.message.includes("Requested entity was not found")) {
-        setHasAccess(false);
-        setError("Billing authentication required.");
-        addLog("Fatal: Billing project session expired.");
-      } else {
-        setError("Render failed. System cluster busy.");
-        addLog("Error: Synthesis interrupted by cluster timeout.");
-      }
+    } catch (err) {
+      const message = err instanceof Error ? err.message : 'Render failed. System cluster busy.';
+      setError(message);
+      addLog(message);
     } finally {
       setIsGenerating(false);
     }
   };
 
-  if (hasAccess === false) {
+  if (!isAiServiceConfigured()) {
     return (
       <div className="h-full flex flex-col items-center justify-center p-12 text-center space-y-8 bg-black/40 backdrop-blur-3xl">
-        <div className="p-6 rounded-full bg-gray-900 border border-gray-800 shadow-2xl">
-          <Lock className="w-10 h-10 text-gray-500" />
-        </div>
         <div className="space-y-4">
-          <h2 className="text-2xl font-bold text-white uppercase tracking-tighter">Secure Motion Terminal</h2>
+          <h2 className="text-2xl font-bold text-white uppercase tracking-tighter">Motion Lab Demonstration</h2>
           <p className="text-gray-500 max-w-md text-sm leading-relaxed">
-            The Motion Lab requires a verified high-throughput API key for 1080p institutional rendering.
+            {AI_SERVICE_UNAVAILABLE_MESSAGE} Presets remain a visual demonstration and are not sent to an AI service.
           </p>
         </div>
-        <Button onClick={handleUnlock} className="px-12 py-4">
-          Authenticate Session
-        </Button>
       </div>
     );
   }

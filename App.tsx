@@ -23,21 +23,6 @@ import { AdvisoryPage } from './pages/AdvisoryPage';
 import { DemoWorkspacePage } from './pages/DemoWorkspacePage';
 import { PolicyPage } from './pages/PolicyPage';
 
-const readLeadData = () => {
-  const saved = localStorage.getItem('jb3ai_lead');
-  if (!saved) {
-    return null;
-  }
-
-  try {
-    return JSON.parse(saved);
-  } catch (error) {
-    console.warn('Failed to parse jb3ai_lead from localStorage, clearing corrupted value.', error);
-    localStorage.removeItem('jb3ai_lead');
-    return null;
-  }
-};
-
 const CLIPBOARD_PATH = '/clipboard';
 const OS3GRID_PATH = '/os3grid';
 const DEMO_GATE_MODULES: AppModule[] = [
@@ -52,7 +37,7 @@ const App: React.FC = () => {
   const [activeModule, setActiveModule] = useState<AppModule>(AppModule.HOME);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [fontSize, setFontSize] = useState<'s' | 'l'>('s');
-  const [leadData, setLeadData] = useState<any>(readLeadData);
+  const [leadData, setLeadData] = useState<any>(null);
   const [showGateModal, setShowGateModal] = useState(false);
 
   useEffect(() => { document.documentElement.className = `font-${fontSize}`; }, [fontSize]);
@@ -142,7 +127,6 @@ const App: React.FC = () => {
 
   const clearDemoData = (e: React.MouseEvent) => {
     e.preventDefault();
-    localStorage.removeItem('jb3ai_lead');
     setLeadData(null);
     setActiveModule(AppModule.HOME);
   };

@@ -5,6 +5,7 @@ import { MarketingLayout } from './layouts/MarketingLayout';
 import { DemoLayout } from './layouts/DemoLayout';
 import { PAGE_METADATA, getStructuredData } from './data/content';
 import { DemoSignupPage } from './pages/DemoSignupPage';
+import { clearDemoLeadHandoff, readDemoLeadHandoff, type DemoLeadHandoff } from './utils/demoLeadStorage';
 
 const NeuralCore = React.lazy(() => import('./components/apps/NeuralCore').then(m => ({ default: m.NeuralCore })));
 const VoiceGrid = React.lazy(() => import('./components/apps/VoiceGrid').then(m => ({ default: m.VoiceGrid })));
@@ -53,19 +54,6 @@ const getModuleFromPath = (pathname: string): AppModule => {
   return AppModule.HOME;
 };
 
-const readLeadData = () => {
-  const saved = localStorage.getItem('jb3ai_lead');
-  if (!saved) return null;
-
-  try {
-    return JSON.parse(saved);
-  } catch (error) {
-    console.warn('Failed to parse jb3ai_lead from localStorage, clearing corrupted value.', error);
-    localStorage.removeItem('jb3ai_lead');
-    return null;
-  }
-};
-
 const readPendingModule = (): AppModule => {
   const saved = sessionStorage.getItem(DEMO_DESTINATION_KEY);
   if (saved && Object.values(AppModule).includes(saved as AppModule)) {
@@ -79,7 +67,7 @@ const App: React.FC = () => {
   const [activeModule, setActiveModule] = useState<AppModule>(() => getModuleFromPath(window.location.pathname));
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [fontSize, setFontSize] = useState<'s' | 'l'>('s');
-  const [leadData, setLeadData] = useState<any>(readLeadData);
+  const [leadData, setLeadData] = useState<DemoLeadHandoff | null>(readDemoLeadHandoff);
   const [pendingModule, setPendingModule] = useState<AppModule>(readPendingModule);
 
   useEffect(() => {
@@ -95,6 +83,24 @@ const App: React.FC = () => {
   useEffect(() => {
     document.documentElement.className = `font-${fontSize}`;
   }, [fontSize]);
+
+  useEffect(() => {
+    if (!leadData) return;
+
+    const remaining = leadData.expiresAt - Date.now();
+    if (remaining <= 0) {
+      clearDemoLeadHandoff();
+      setLeadData(null);
+      return;
+    }
+
+    const expiryTimer = window.setTimeout(() => {
+      clearDemoLeadHandoff();
+      setLeadData(null);
+    }, remaining);
+
+    return () => window.clearTimeout(expiryTimer);
+  }, [leadData]);
 
   const getDemoRedirectPath = (module: AppModule) => {
     if (module === AppModule.VOICE_GRID || module === AppModule.PHONE_SYSTEM) {
@@ -209,14 +215,14 @@ const App: React.FC = () => {
 
   const clearDemoData = (event: React.MouseEvent) => {
     event.preventDefault();
-    localStorage.removeItem('jb3ai_lead');
+    clearDemoLeadHandoff();
     sessionStorage.removeItem(DEMO_DESTINATION_KEY);
     setLeadData(null);
     setPendingModule(AppModule.WORKSPACE);
     openModule(AppModule.HOME);
   };
 
-  const handleSignupSubmit = (data: any) => {
+  const handleSignupSubmit = (data: DemoLeadHandoff) => {
     setLeadData(data);
     redirectToDemoDestination(pendingModule);
   };

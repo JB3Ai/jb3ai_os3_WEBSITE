@@ -5,11 +5,12 @@ import { AppModule } from '../types';
 import { DashboardBackdrop } from '../components/ui/DashboardBackdrop';
 import { FadeIn } from '../components/ui/FadeIn';
 import { openDirectEmailDraft } from '../utils/directEmail';
+import { storeDemoLeadHandoff, type DemoLeadHandoff } from '../utils/demoLeadStorage';
 
 interface DemoSignupPageProps {
   destination: AppModule;
   onBack: () => void;
-  onSubmit: (data: any) => void;
+  onSubmit: (data: DemoLeadHandoff) => void;
 }
 
 export const DemoSignupPage: React.FC<DemoSignupPageProps> = ({ destination, onBack, onSubmit }) => {
@@ -21,6 +22,7 @@ export const DemoSignupPage: React.FC<DemoSignupPageProps> = ({ destination, onB
   });
   const [errors, setErrors] = useState<{ email?: string; phone?: string; area?: string; consent?: string }>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submissionError, setSubmissionError] = useState<string | null>(null);
 
   const isVoiceGridFlow = destination === AppModule.VOICE_GRID || destination === AppModule.PHONE_SYSTEM;
   const destinationLabel = isVoiceGridFlow ? 'Mazanzani Voice Grid / OS3Grid' : 'Clipboard Workspace';
@@ -60,10 +62,10 @@ export const DemoSignupPage: React.FC<DemoSignupPageProps> = ({ destination, onB
       const payload = {
         ...formData,
         area: formData.area.trim(),
-        lead_type: isVoiceGridFlow ? 'os3grid_access' : 'clipboard_access',
+        lead_type: isVoiceGridFlow ? 'os3grid_access' as const : 'clipboard_access' as const,
         requested_module: destination,
         requested_destination: destinationPath,
-        access_status: 'pending_manual_provisioning',
+        access_status: 'pending_manual_provisioning' as const,
         timestamp: new Date().toISOString(),
       };
 
@@ -86,10 +88,19 @@ export const DemoSignupPage: React.FC<DemoSignupPageProps> = ({ destination, onB
         ],
       });
 
-      localStorage.setItem('jb3ai_lead', JSON.stringify(payload));
-      onSubmit(payload);
+      const handoff = storeDemoLeadHandoff({
+        email: payload.email,
+        phone: payload.phone,
+        lead_type: payload.lead_type,
+        requested_module: payload.requested_module,
+        requested_destination: payload.requested_destination,
+        access_status: payload.access_status,
+        timestamp: payload.timestamp,
+      });
+      onSubmit(handoff);
     } catch (error) {
       console.error('Submission error:', error);
+      setSubmissionError('The temporary demo handoff could not be saved in this browser. Please contact JB³ to continue.');
     } finally {
       setIsSubmitting(false);
     }
@@ -244,6 +255,7 @@ export const DemoSignupPage: React.FC<DemoSignupPageProps> = ({ destination, onB
                 </span>
               </label>
               {errors.consent && <p className="text-[9px] text-red-500 font-mono uppercase">{errors.consent}</p>}
+              {submissionError && <p role="alert" className="text-[9px] text-red-500 font-mono uppercase">{submissionError}</p>}
             </div>
 
             <div className="flex flex-col gap-3 pt-2">

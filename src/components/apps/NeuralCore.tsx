@@ -1,8 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { getGenAiInstance } from '../../services/gemini';
+import { AI_SERVICE_UNAVAILABLE_MESSAGE, getGenAiInstance, isAiServiceConfigured } from '../../services/gemini';
 import { Mic, MicOff, Activity, XCircle, Terminal } from 'lucide-react';
 import { createPcmBlob, decode, decodeAudioData, blobToBase64 } from '../../services/audioUtils';
-import { LiveServerMessage, Modality } from '@google/genai';
+import type { LiveServerMessage, Modality } from '@google/genai';
 
 export const NeuralCore: React.FC = () => {
     const [isConnected, setIsConnected] = useState(false);
@@ -106,6 +106,11 @@ export const NeuralCore: React.FC = () => {
     };
 
     const connect = async () => {
+        if (!isAiServiceConfigured()) {
+            addLog(AI_SERVICE_UNAVAILABLE_MESSAGE);
+            return;
+        }
+
         if (isConnectedRef.current) return;
 
         initAudio();
@@ -198,7 +203,7 @@ export const NeuralCore: React.FC = () => {
                 }
             },
             config: {
-                responseModalities: [Modality.AUDIO],
+                responseModalities: ['AUDIO' as Modality],
                 speechConfig: {
                     voiceConfig: { prebuiltVoiceConfig: { voiceName: 'Kore' } }
                 },
@@ -257,12 +262,19 @@ export const NeuralCore: React.FC = () => {
             <div className="flex-1 bg-black/50 border border-gray-800 rounded-sm relative flex items-center justify-center overflow-hidden">
                 <canvas ref={canvasRef} width={800} height={300} className="w-full h-full opacity-80" />
 
+                {!isAiServiceConfigured() && (
+                    <p className="absolute top-4 left-4 right-4 text-center text-xs text-amber-300" role="status">
+                        {AI_SERVICE_UNAVAILABLE_MESSAGE} No microphone audio is captured or transmitted.
+                    </p>
+                )}
+
                 {!isConnected && (
                     <button
                         onClick={connect}
+                        disabled={!isAiServiceConfigured()}
                         className="absolute z-10 bg-white text-black px-6 py-2.5 font-medium text-xs tracking-wide hover:bg-gray-200 transition-colors uppercase"
                     >
-                        Initialize Core
+                        {isAiServiceConfigured() ? 'Initialize Core' : 'Demonstration Only'}
                     </button>
                 )}
             </div>

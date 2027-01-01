@@ -1,8 +1,8 @@
 
 import React, { useState, useRef } from 'react';
 import { VideoGenerationConfig } from '../../types';
-import { generateVideo, waitForVideoOperation, checkApiKeySelection, openApiKeySelection } from '../../services/gemini';
-import { Upload, Film, Download, Lock, Loader2 } from 'lucide-react';
+import { AI_SERVICE_UNAVAILABLE_MESSAGE, generateVideo, isAiServiceConfigured, waitForVideoOperation } from '../../services/gemini';
+import { Upload, Film, Download, Loader2 } from 'lucide-react';
 import { blobToBase64 } from '../../services/audioUtils';
 
 export const MediaLab: React.FC = () => {
@@ -14,24 +14,14 @@ export const MediaLab: React.FC = () => {
   const [videoUrl, setVideoUrl] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [statusMessage, setStatusMessage] = useState('');
-  const [hasAccess, setHasAccess] = useState<boolean | null>(null);
-
   const fileInputRef = useRef<HTMLInputElement>(null);
 
-  React.useEffect(() => {
-    checkApiKeySelection().then(setHasAccess);
-  }, []);
-
-  const handleUnlock = async () => {
-    try {
-      await openApiKeySelection();
-      setHasAccess(true);
-    } catch (e) {
-      setError("Verification failed.");
-    }
-  };
-
   const handleGenerate = async () => {
+    if (!isAiServiceConfigured()) {
+      setError(AI_SERVICE_UNAVAILABLE_MESSAGE);
+      return;
+    }
+
     if (!prompt && !selectedImage) return;
 
     setIsGenerating(true);
@@ -65,31 +55,21 @@ export const MediaLab: React.FC = () => {
         throw new Error("No output received.");
       }
 
-    } catch (err: any) {
-      if (err.message && err.message.includes("Requested entity was not found")) {
-        setHasAccess(false);
-        setError("Session expired. Re-authentication required.");
-      } else {
-        setError("Generation failed. Please retry.");
-      }
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Generation failed. Please retry.');
     } finally {
       setIsGenerating(false);
     }
   };
 
-  if (hasAccess === false) {
+  if (!isAiServiceConfigured()) {
     return (
       <div className="h-full flex flex-col items-center justify-center p-8 text-center space-y-6">
-        <div className="p-4 rounded-full bg-gray-800">
-          <Lock className="w-8 h-8 text-gray-400" />
-        </div>
-        <h2 className="text-xl font-light text-white">Restricted Area</h2>
+        <Film className="w-8 h-8 text-gray-400" />
+        <h2 className="text-xl font-light text-white">Media Lab Demonstration</h2>
         <p className="text-gray-500 max-w-sm text-sm">
-          Media Lab requires an active billing session for high-fidelity rendering.
+          {AI_SERVICE_UNAVAILABLE_MESSAGE} Prompts and uploaded images are not sent to an AI service.
         </p>
-        <button onClick={handleUnlock} className="bg-white text-black px-6 py-2 text-sm font-medium hover:bg-gray-200 transition-colors">
-          Authenticate
-        </button>
       </div>
     );
   }

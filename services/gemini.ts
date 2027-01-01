@@ -1,92 +1,31 @@
+import type { GoogleGenAI } from '@google/genai';
+import type { VideoGenerationConfig } from '../types';
 
-import { GoogleGenAI, LiveServerMessage, Modality } from '@google/genai';
-import { VideoGenerationConfig } from '../types';
+export const AI_SERVICE_UNAVAILABLE_MESSAGE =
+  'AI features are demonstration-only until a secure server-side service is configured.';
 
-// Helper to ensure we get a fresh instance, possibly with a newly selected key
+export const isAiServiceConfigured = (): boolean => false;
+
+const unavailableError = () => new Error(AI_SERVICE_UNAVAILABLE_MESSAGE);
+
 export const getGenAiInstance = (): GoogleGenAI => {
-  const apiKey = process.env.API_KEY;
-  if (!apiKey) {
-    console.warn("API_KEY not found in process.env");
-  }
-  return new GoogleGenAI({ apiKey: apiKey });
+  throw unavailableError();
 };
 
-export const checkApiKeySelection = async (): Promise<boolean> => {
-  if (window.aistudio && window.aistudio.hasSelectedApiKey) {
-    return await window.aistudio.hasSelectedApiKey();
-  }
-  return true; // Fallback if not running in the specific environment requiring selection
-};
+export const checkApiKeySelection = async (): Promise<boolean> => false;
 
 export const openApiKeySelection = async (): Promise<void> => {
-  if (window.aistudio && window.aistudio.openSelectKey) {
-    await window.aistudio.openSelectKey();
-  }
+  throw unavailableError();
 };
 
-export const generateVideo = async (config: VideoGenerationConfig) => {
-  const ai = getGenAiInstance();
-  const model = 'veo-3.1-fast-generate-preview'; 
-
-  try {
-    let operation;
-    
-    const baseConfig = {
-      numberOfVideos: 1,
-      resolution: config.resolution,
-      aspectRatio: config.aspectRatio,
-    };
-
-    if (config.imageBytes && config.imageMimeType) {
-      operation = await ai.models.generateVideos({
-        model,
-        prompt: config.prompt, // Prompt is optional when image provided, but good to have
-        image: {
-          imageBytes: config.imageBytes,
-          mimeType: config.imageMimeType,
-        },
-        config: baseConfig
-      });
-    } else {
-      operation = await ai.models.generateVideos({
-        model,
-        prompt: config.prompt,
-        config: baseConfig
-      });
-    }
-
-    return operation;
-  } catch (error) {
-    console.error("Video Generation Error:", error);
-    throw error;
-  }
+export const generateVideo = async (_config: VideoGenerationConfig): Promise<void> => {
+  throw unavailableError();
 };
 
-export const waitForVideoOperation = async (operation: any) => {
-    const ai = getGenAiInstance();
-    let currentOp = operation;
-    
-    while (!currentOp.done) {
-        try {
-            await new Promise(resolve => setTimeout(resolve, 10000));
-            currentOp = await ai.operations.getVideosOperation({ operation: currentOp });
-        } catch (e) {
-            console.error("Polling error", e);
-            throw e;
-        }
-    }
-    return currentOp;
+export const waitForVideoOperation = async (_operation: unknown): Promise<never> => {
+  throw unavailableError();
 };
 
-export const generateImage = async (prompt: string, aspectRatio: string = "1:1") => {
-    const ai = getGenAiInstance();
-    const model = 'gemini-2.5-flash-image';
-    
-    const response = await ai.models.generateContent({
-        model,
-        contents: prompt,
-        config: {
-        }
-    });
-    return response;
-}
+export const generateImage = async (_prompt: string, _aspectRatio = '1:1'): Promise<never> => {
+  throw unavailableError();
+};
